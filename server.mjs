@@ -161,13 +161,26 @@ function maskPhone(phone) {
   return String(phone || '').replace(/(\d{3})-?(\d{3,4})-?(\d{4})/, '$1-****-$3');
 }
 
-function sanitizeTalentForClient(t, passMode) {
-  const canReveal = t.contacted && (passMode === 'active' || passMode === 'paused');
+function sanitizeTalentForClient(t) {
+  // Privacy rule (#87/#89/#90): NEVER expose raw phone/name in public B2B list until candidate explicitly accepts
   return {
-    ...t,
-    name: canReveal ? t.name : maskName(t.name),
-    phone: canReveal ? t.phone : maskPhone(t.phone),
-    contactRevealed: canReveal
+    id: t.id,
+    name: maskName(t.name),
+    phone: maskPhone(t.phone),
+    trade: t.trade,
+    grade: t.grade,
+    years: t.years,
+    wage: t.wage,
+    region: t.region,
+    availDate: t.availDate,
+    housing: t.housing,
+    car: t.car,
+    certs: t.certs,
+    history: t.history,
+    available: t.available,
+    suppressedUntil: t.suppressedUntil,
+    contacted: !!t.contacted,
+    contactRevealed: false
   };
 }
 
