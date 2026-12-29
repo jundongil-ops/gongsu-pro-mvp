@@ -344,6 +344,13 @@ const server = http.createServer(async (req, res) => {
     return sendJson(res, 200, { ok: true, talent: sanitizeTalentForClient(t, db.passMode) });
   }
 
+  // Static config.js
+  if (req.method === 'GET' && pathname === '/config.js') {
+    const js = fs.readFileSync(path.join(__dirname, 'config.js'), 'utf8');
+    res.writeHead(200, { 'Content-Type': 'application/javascript; charset=utf-8' });
+    return res.end(js);
+  }
+
   // Static index.html
   if (req.method === 'GET' && (pathname === '/' || pathname === '/index.html')) {
     const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');

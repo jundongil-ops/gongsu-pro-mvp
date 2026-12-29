@@ -1299,6 +1299,7 @@
 
   <div class="toast" id="toast"></div>
 
+  <script src="./config.js"></script>
   <script>
     // ==================== STATE & SEED ====================
     const STORAGE_KEY = 'gongsu_pro_pool_v2';
@@ -1349,8 +1350,48 @@
 
     let talentPool = [];
     let passMode = 'free';
-    let useApiBackend = false;
+    let backendType = 'local'; // 'supabase' | 'api' | 'local'
+    let apiBaseUrl = '';
+    let sbUrl = '';
+    let sbKey = '';
     let selectedB2bTrade = '';
+
+    function readCloudConfig() {
+      const cfg = window.GONGSU_CONFIG || {};
+      sbUrl = String(cfg.SUPABASE_URL || '').trim().replace(/\/$/, '');
+      sbKey = String(cfg.SUPABASE_ANON_KEY || '').trim();
+      apiBaseUrl = String(cfg.RENDER_API_URL || '').trim().replace(/\/$/, '');
+    }
+
+    function sbHeaders() {
+      return {
+        apikey: sbKey,
+        Authorization: `Bearer ${sbKey}`,
+        'Content-Type': 'application/json'
+      };
+    }
+
+    function mapSupabaseRow(r) {
+      return {
+        id: r.id,
+        name: r.masked_name || '비공개',
+        phone: '010-****-****',
+        trade: r.trade,
+        grade: r.grade,
+        years: r.years || 0,
+        wage: r.wage_manwon || 0,
+        region: r.region,
+        availDate: r.avail_date || '협의',
+        housing: r.housing,
+        car: r.car,
+        certs: Array.isArray(r.certs) ? r.certs : [],
+        history: r.history || '',
+        available: r.available !== false,
+        suppressedUntil: r.suppressed_until ? String(r.suppressed_until).slice(0, 10) : null,
+        contacted: false,
+        contactRevealed: false
+      };
+    }
 
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -1384,14 +1425,36 @@
       });
     });
 
-    // ==================== API / DB LAYER ====================
+    // ==================== API / SUPABASE 24H DB LAYER ====================
     async function loadPool() {
-      if (location.protocol.startsWith('http')) {
+      readCloudConfig();
+
+      // 1) Direct 24h Supabase Cloud DB (works on GitHub Pages with PC OFF!)
+      if (sbUrl && sbKey) {
         try {
-          const res = await fetch('/api/talents');
+          const res = await fetch(`${sbUrl}/rest/v1/public_talents_masked?select=*&order=created_at.desc`, {
+            headers: sbHeaders()
+          });
+          if (res.ok) {
+            const rows = await res.json();
+            backendType = 'supabase';
+            talentPool = rows.length ? rows.map(mapSupabaseRow) : JSON.parse(JSON.stringify(DEFAULT_TALENTS));
+            document.getElementById('dbDot').classList.add('live');
+            document.getElementById('dbBadgeText').textContent = 'Supabase 24h 실DB';
+            updatePoolCount();
+            updatePassUI();
+            return;
+          }
+        } catch {}
+      }
+
+      // 2) Render Cloud API or Local Node Server (/api/talents)
+      if (apiBaseUrl || location.protocol.startsWith('http')) {
+        try {
+          const res = await fetch(`${apiBaseUrl}/api/talents`);
           if (res.ok) {
             const data = await res.json();
-            useApiBackend = true;
+            backendType = 'api';
             passMode = data.passMode || 'free';
             talentPool = data.talents || [];
             document.getElementById('dbDot').classList.add('live');
@@ -1402,8 +1465,10 @@
           }
         } catch {}
       }
-      useApiBackend = false;
-      document.getElementById('dbBadgeText').textContent = '로컬 실행 모드';
+
+      // 3) Instant Offline / Static Fallback
+      backendType = 'local';
+      document.getElementById('dbBadgeText').textContent = '웹 즉시 실행 모드';
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
         talentPool = saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(DEFAULT_TALENTS));
@@ -1414,7 +1479,7 @@
       updatePassUI();
     }
     function savePool() {
-      if (!useApiBackend) {
+      if (backendType === 'local') {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(talentPool)); } catch {}
       }
     }
@@ -1722,8 +1787,31 @@
         return showToast('인재풀 등록은 [선택] 동의 시에만 저장됩니다. 이력서 다운로드는 무료 이용 가능합니다.');
       }
       const d = getFormData();
-      if (useApiBackend) {
-        const res = await fetch('/api/talents', {
+      if (backendType === 'supabase') {
+        const res = await fetch(`${sbUrl}/rest/v1/talents`, {
+          method: 'POST',
+          headers: { ...sbHeaders(), Prefer: 'return=minimal' },
+          body: JSON.stringify({
+            name: d.name,
+            phone: d.phone,
+            trade: d.trade,
+            grade: d.grade,
+            years: d.years,
+            wage_manwon: d.wage,
+            region: d.region,
+            avail_date: d.availDate && d.availDate !== '협의' ? d.availDate : null,
+            housing: d.housing,
+            car: d.car,
+            certs: d.certs,
+            history: d.history,
+            available: d.available,
+            optional_consent: true
+          })
+        });
+        if (!res.ok) return showToast('Supabase DB 저장 실패 (권한/키 확인 필요)');
+        await loadPool();
+      } else if (backendType === 'api') {
+        const res = await fetch(`${apiBaseUrl}/api/talents`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ ...d, optionalConsent: true })
@@ -1845,8 +1933,8 @@
 
     document.getElementById('btnTogglePass').addEventListener('click', async () => {
       const next = passMode === 'active' ? 'free' : 'active';
-      if (useApiBackend) {
-        const res = await fetch('/api/pass', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ passMode: next }) });
+      if (backendType === 'api') {
+        const res = await fetch(`${apiBaseUrl}/api/pass`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ passMode: next }) });
         const data = await res.json();
         passMode = data.passMode;
         talentPool = data.talents;
@@ -1856,8 +1944,8 @@
     });
 
     document.getElementById('btnPausePass').addEventListener('click', async () => {
-      if (useApiBackend) {
-        const res = await fetch('/api/pass', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ passMode: 'paused' }) });
+      if (backendType === 'api') {
+        const res = await fetch(`${apiBaseUrl}/api/pass`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ passMode: 'paused' }) });
         const data = await res.json();
         passMode = data.passMode;
         talentPool = data.talents;
@@ -1868,8 +1956,8 @@
 
     async function requestContact(id) {
       if (passMode !== 'active') return showToast('신규 연락 요청은 주간 패스(50,000원/주)를 켜면 바로 보낼 수 있습니다.');
-      if (useApiBackend) {
-        const res = await fetch(`/api/talents/${id}/contact`, { method: 'POST' });
+      if (backendType === 'api') {
+        const res = await fetch(`${apiBaseUrl}/api/talents/${id}/contact`, { method: 'POST' });
         if (!res.ok) return showToast('연락 요청 처리에 실패했습니다.');
         await loadPool();
       } else {
@@ -1881,8 +1969,19 @@
 
     async function confirmHireSuppress(id) {
       let until = new Date(Date.now() + 90 * 86400000).toISOString().slice(0, 10);
-      if (useApiBackend) {
-        const res = await fetch(`/api/talents/${id}/suppress`, { method: 'POST' });
+      if (backendType === 'supabase') {
+        const res = await fetch(`${sbUrl}/rest/v1/rpc/confirm_hire_suppress`, {
+          method: 'POST',
+          headers: sbHeaders(),
+          body: JSON.stringify({ p_talent_id: id })
+        });
+        if (res.ok) {
+          const val = await res.json();
+          if (val) until = String(val).slice(0, 10);
+          await loadPool();
+        }
+      } else if (backendType === 'api') {
+        const res = await fetch(`${apiBaseUrl}/api/talents/${id}/suppress`, { method: 'POST' });
         const data = await res.json();
         if (data.talent && data.talent.suppressedUntil) until = data.talent.suppressedUntil;
         await loadPool();

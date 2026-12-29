@@ -96,6 +96,7 @@ create policy "Anyone can insert with optional consent"
   on public.talents for insert
   with check (optional_consent = true);
 
--- 원본 테이블 직접 SELECT는 차단하고, 마스킹 뷰만 공개 (연락처 보호)
+-- 원본 테이블 직접 SELECT는 차단하고, 마스킹 뷰 및 90일 비공개 RPC만 공개 (연락처 보호)
 revoke select on public.talents from anon;
 grant select on public.public_talents_masked to anon;
+grant execute on function public.confirm_hire_suppress(uuid) to anon;
