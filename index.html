@@ -3,29 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>공수PRO — 평택·용인 반도체 현장 이력서·공수·인재풀</title>
+  <title>공수PRO — 평택·용인 반도체 현장 기술자 패스·공수달력·인재풀</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <style>
     :root {
-      --bg: #f4f6f8;
+      --bg: #f7f6f3;
       --white: #ffffff;
-      --ink: #191f28;
-      --ink-2: #4e5968;
-      --ink-3: #8b95a1;
-      --line: #e5e8eb;
-      --line-strong: #d1d6db;
-      --blue: #1b64da;
-      --blue-hover: #1552b8;
-      --blue-soft: #eef5ff;
-      --green: #009e69;
-      --green-soft: #eafaf4;
+      --surface-soft: #f1efe9;
+      --ink: #141413;
+      --ink-2: #5c5a54;
+      --ink-3: #96938a;
+      --line: #e8e6df;
+      --line-strong: #d6d3c9;
+      --obsidian: #141413;
+      --obsidian-hover: #2b2b28;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --green: #0f9d68;
+      --green-soft: #eafaf2;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
       --amber: #b45309;
       --amber-soft: #fef7e6;
-      --red: #e03131;
-      --radius-lg: 18px;
+      --violet: #6d28d9;
+      --violet-soft: #f5f3ff;
+      --radius-xl: 22px;
+      --radius-lg: 16px;
       --radius-md: 12px;
-      --radius-sm: 8px;
+      --radius-sm: 9px;
+      --shadow-sm: 0 2px 10px rgba(20, 20, 19, 0.04);
+      --shadow-md: 0 12px 32px rgba(20, 20, 19, 0.08);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -41,22 +49,21 @@
       overflow-wrap: break-word;
       -webkit-font-smoothing: antialiased;
     }
-
     .tabular { font-variant-numeric: tabular-nums; }
 
-    /* ===== Top Header (Clean White Korean App Bar) ===== */
-    .header {
+    /* ===== Minimal Header (Pickle / Pachat Grade) ===== */
+    .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(12px);
+      background: rgba(247, 246, 243, 0.88);
+      backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--line);
     }
-    .header-inner {
-      max-width: 1080px;
+    .topbar-inner {
+      max-width: 960px;
       margin: 0 auto;
-      height: 58px;
+      height: 54px;
       padding: 0 18px;
       display: flex;
       align-items: center;
@@ -64,217 +71,315 @@
       gap: 12px;
     }
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 8px;
-      text-decoration: none;
-      color: var(--ink);
-    }
-    .brand-mark {
-      font-size: 19px;
+      font-size: 17px;
       font-weight: 800;
-      letter-spacing: -0.6px;
+      letter-spacing: -0.5px;
+      color: var(--ink);
+      text-decoration: none;
     }
-    .brand-mark span { color: var(--blue); }
+    .brand-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      display: inline-block;
+    }
     .brand-loc {
       font-size: 12px;
       font-weight: 600;
       color: var(--ink-2);
-      background: var(--bg);
-      padding: 3px 8px;
-      border-radius: 6px;
     }
 
-    .desktop-nav {
+    .top-tabs {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 2px;
+      background: var(--surface-soft);
+      padding: 3px;
+      border-radius: 999px;
     }
-    .nav-link {
+    .top-tab {
       appearance: none;
       border: none;
       background: transparent;
       font-family: inherit;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--ink-2);
-      padding: 8px 13px;
-      border-radius: 9px;
+      padding: 6px 13px;
+      border-radius: 999px;
       cursor: pointer;
-      transition: background 0.15s, color 0.15s;
+      transition: all 0.16s ease;
+      white-space: nowrap;
     }
-    .nav-link:hover { background: var(--bg); color: var(--ink); }
-    .nav-link.active { color: var(--ink); font-weight: 700; background: var(--bg); }
+    .top-tab.active {
+      background: var(--white);
+      color: var(--ink);
+      font-weight: 700;
+      box-shadow: 0 1px 3px rgba(20, 20, 19, 0.08);
+    }
 
-    .mode-switch {
-      display: inline-flex;
-      background: var(--bg);
-      padding: 3px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-    }
-    .mode-btn {
+    .mode-pill {
       appearance: none;
-      border: none;
-      background: transparent;
+      border: 1px solid var(--line-strong);
+      background: var(--white);
+      color: var(--ink);
       font-family: inherit;
       font-size: 12.5px;
       font-weight: 700;
-      color: var(--ink-2);
-      padding: 6px 11px;
-      border-radius: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
       transition: all 0.15s;
     }
-    .mode-btn.active {
-      background: var(--white);
-      color: var(--ink);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-    }
+    .mode-pill:hover { border-color: var(--ink); }
+    .mode-pill.b2b-on { background: var(--obsidian); color: var(--white); border-color: var(--obsidian); }
 
-    @media (max-width: 760px) {
-      .desktop-nav { display: none; }
+    @media (max-width: 720px) {
+      .top-tabs { display: none; }
       .brand-loc { display: none; }
     }
 
-    /* ===== Main Shell ===== */
-    .main {
-      max-width: 1080px;
+    /* ===== Main Stage ===== */
+    .stage {
+      max-width: 960px;
       margin: 0 auto;
-      padding: 22px 16px 110px;
+      padding: 24px 16px 110px;
     }
-    .view { display: none; }
+    .view { display: none; animation: fadeSlide 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
     .view.active { display: block; }
 
-    /* Hero Heading (Clean Typographic, Zero Gradient Banner) */
-    .page-head {
-      margin-bottom: 18px;
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Focused Single-Column Stage for Onboarding (Pickle/Toss style) */
+    .narrow-stage {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* Progress Segments */
+    .step-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 24px;
+    }
+    .step-seg {
+      height: 4px;
+      border-radius: 999px;
+      background: var(--line-strong);
+      transition: background 0.25s;
+    }
+    .step-seg.done { background: var(--obsidian); }
+
+    .step-eyebrow {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-3);
+      margin-bottom: 8px;
       display: flex;
       justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .page-title {
-      margin: 0;
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: -0.6px;
-      line-height: 1.32;
-    }
-    .page-sub {
-      margin: 5px 0 0;
-      font-size: 14px;
-      color: var(--ink-2);
-    }
-    .db-indicator {
-      display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 600;
+    }
+    .step-heading {
+      margin: 0 0 8px;
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -0.7px;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+    .step-sub {
+      margin: 0 0 22px;
+      font-size: 14.5px;
       color: var(--ink-2);
-      background: var(--white);
-      border: 1px solid var(--line);
-      padding: 5px 10px;
-      border-radius: 999px;
-    }
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--ink-3);
-    }
-    .dot.live { background: var(--green); }
-
-    /* Split Desktop / Single Mobile */
-    .split {
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-      gap: 20px;
-      align-items: start;
-    }
-    @media (max-width: 900px) {
-      .split { grid-template-columns: 1fr; }
-      .page-title { font-size: 21px; }
     }
 
     /* Cards */
     .card {
       background: var(--white);
-      border-radius: var(--radius-lg);
-      padding: 20px;
       border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
     }
-    .card + .card { margin-top: 14px; }
-    .section-label {
+    .card + .card { margin-top: 12px; }
+
+    /* Big Tactile Choice Cards (Step 1) */
+    .choice-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      width: 100%;
+      text-align: left;
+      background: var(--white);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 18px 20px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.16s, transform 0.12s, box-shadow 0.16s;
+      margin-bottom: 12px;
+    }
+    .choice-card:hover {
+      border-color: var(--ink);
+      box-shadow: var(--shadow-md);
+    }
+    .choice-card.selected {
+      border-color: var(--ink);
+      background: #fcfbf9;
+    }
+    .choice-ico {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: var(--surface-soft);
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+    .choice-title { font-size: 16px; font-weight: 800; color: var(--ink); }
+    .choice-desc { font-size: 13px; color: var(--ink-2); margin-top: 3px; }
+
+    /* Tactile Chips & Steppers */
+    .field-label {
       font-size: 13px;
       font-weight: 700;
       color: var(--ink-2);
-      margin: 0 0 12px;
+      margin: 0 0 9px;
+      display: block;
+    }
+    .chip-wrap {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill-btn {
+      appearance: none;
+      border: 1.5px solid var(--line);
+      background: var(--white);
+      color: var(--ink-2);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.13s;
+    }
+    .pill-btn:hover { border-color: var(--ink-3); color: var(--ink); }
+    .pill-btn.active {
+      background: var(--obsidian);
+      border-color: var(--obsidian);
+      color: var(--white);
+      font-weight: 700;
     }
 
-    /* File Upload Dropzone */
-    .upload-box {
-      border: 1.5px dashed var(--line-strong);
-      border-radius: var(--radius-md);
-      background: #fafbfc;
-      padding: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
-    }
-    .upload-box:hover, .upload-box.drag {
-      border-color: var(--blue);
-      background: var(--blue-soft);
-    }
-    .upload-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-    .upload-ico {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: var(--white);
-      border: 1px solid var(--line);
+    .seg-2 {
       display: grid;
-      place-items: center;
-      color: var(--blue);
-      flex-shrink: 0;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
     }
-    .upload-title {
+    .seg-btn {
+      appearance: none;
+      border: 1.5px solid var(--line);
+      background: var(--white);
+      color: var(--ink-2);
+      font-family: inherit;
       font-size: 14px;
       font-weight: 700;
-      color: var(--ink);
+      padding: 12px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all 0.13s;
     }
-    .upload-desc {
-      font-size: 12.5px;
-      color: var(--ink-2);
-      margin-top: 2px;
+    .seg-btn.active {
+      border-color: var(--obsidian);
+      background: var(--obsidian);
+      color: var(--white);
     }
-    .paste-toggle-row {
+
+    .stepper-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-top: 10px;
-      gap: 8px;
-      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--bg);
+      padding: 12px 14px;
+      border-radius: var(--radius-lg);
     }
-    .text-btn {
+    .step-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--line-strong);
+      background: var(--white);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .step-circle:hover { border-color: var(--ink); }
+    .step-big-num {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.6px;
+      color: var(--ink);
+    }
+
+    .clean-input {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--ink);
+      background: var(--white);
+      transition: border-color 0.15s;
+    }
+    .clean-input:focus { outline: none; border-color: var(--ink); }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border: 1px solid transparent;
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.14s;
+      white-space: nowrap;
+    }
+    .btn-obsidian { background: var(--obsidian); color: var(--white); }
+    .btn-obsidian:hover { background: var(--obsidian-hover); }
+    .btn-line { background: var(--white); color: var(--ink); border-color: var(--line-strong); }
+    .btn-line:hover { background: var(--surface-soft); }
+    .btn-blue { background: var(--blue); color: var(--white); }
+    .btn-sm { padding: 8px 13px; font-size: 13px; border-radius: 10px; }
+    .btn-block { width: 100%; }
+
+    .link-muted {
       appearance: none;
       border: none;
       background: none;
-      padding: 4px 0;
       font-family: inherit;
       font-size: 13px;
       font-weight: 600;
@@ -282,1211 +387,1166 @@
       cursor: pointer;
       text-decoration: underline;
       text-underline-offset: 3px;
+      padding: 4px 0;
     }
-    .text-btn:hover { color: var(--blue); }
+    .link-muted:hover { color: var(--ink); }
 
-    .paste-drawer {
-      display: none;
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--line);
+    /* Digital Craft Pass (Apple Wallet / Pickle Aesthetic) */
+    .craft-pass {
+      background: linear-gradient(145deg, #171716 0%, #262522 100%);
+      color: #fff;
+      border-radius: var(--radius-xl);
+      padding: 20px 22px;
+      margin-bottom: 14px;
+      box-shadow: 0 14px 32px rgba(20, 20, 19, 0.16);
     }
-    .paste-drawer.open { display: block; }
-
-    /* Form Controls */
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    @media (max-width: 520px) {
-      .form-grid { grid-template-columns: 1fr; }
-    }
-    .field { display: flex; flex-direction: column; gap: 6px; }
-    .field.full { grid-column: 1 / -1; }
-    .field label {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--ink-2);
-    }
-    .input, select, textarea {
-      width: 100%;
-      padding: 11px 12px;
-      border: 1px solid var(--line-strong);
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 14.5px;
-      color: var(--ink);
-      background: var(--white);
-      transition: border-color 0.15s, box-shadow 0.15s;
-    }
-    .input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--blue);
-      box-shadow: 0 0 0 3px rgba(27, 100, 218, 0.1);
-    }
-    textarea { resize: vertical; line-height: 1.55; }
-
-    /* Segmented Chips */
-    .chips {
+    .pass-top {
       display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
     }
-    .chip {
-      appearance: none;
-      border: 1px solid var(--line-strong);
-      background: var(--white);
-      color: var(--ink-2);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 7px 12px;
+    .pass-brand { font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.6); letter-spacing: 0.4px; }
+    .pass-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
       border-radius: 999px;
-      cursor: pointer;
-      user-select: none;
-      transition: all 0.12s;
+      background: rgba(15, 157, 104, 0.22);
+      color: #6ee7b7;
     }
-    .chip input { display: none; }
-    .chip.active {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: var(--white);
+    .pass-live.off { background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.65); }
+    .pass-name { font-size: 21px; font-weight: 800; letter-spacing: -0.5px; }
+    .pass-role { font-size: 14px; color: rgba(255,255,255,0.78); margin-top: 2px; }
+    .pass-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255,255,255,0.12);
     }
-    .chip.blue.active {
-      background: var(--blue-soft);
-      border-color: var(--blue);
-      color: var(--blue);
-    }
+    .pass-k { font-size: 11px; color: rgba(255,255,255,0.55); }
+    .pass-v { font-size: 13.5px; font-weight: 700; color: #fff; margin-top: 2px; }
 
-    /* Available Toggle Row */
-    .avail-row {
+    /* Switch */
+    .toggle-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      padding: 15px 16px;
-      border-radius: var(--radius-md);
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: var(--radius-lg);
       border: 1px solid var(--line);
       background: var(--white);
-      transition: border-color 0.15s, background 0.15s;
+      margin-bottom: 12px;
     }
-    .avail-row.on {
-      border-color: #9de2c8;
-      background: var(--green-soft);
-    }
-    .avail-title { font-size: 14.5px; font-weight: 700; color: var(--ink); }
-    .avail-sub { font-size: 12.5px; color: var(--ink-2); margin-top: 2px; }
-    .switch {
-      position: relative;
-      width: 48px;
-      height: 28px;
-      flex-shrink: 0;
-    }
+    .switch { position: relative; width: 48px; height: 28px; flex-shrink: 0; }
     .switch input { opacity: 0; width: 0; height: 0; }
     .switch-track {
-      position: absolute;
-      inset: 0;
-      border-radius: 999px;
-      background: #cbd2d9;
-      cursor: pointer;
-      transition: 0.18s;
+      position: absolute; inset: 0; border-radius: 999px; background: #d6d3c9; cursor: pointer; transition: 0.18s;
     }
     .switch-track::after {
-      content: '';
-      position: absolute;
-      top: 3px;
-      left: 3px;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: var(--white);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
-      transition: 0.18s;
+      content: ''; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%;
+      background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.2); transition: 0.18s;
     }
     .switch input:checked + .switch-track { background: var(--green); }
     .switch input:checked + .switch-track::after { transform: translateX(20px); }
 
-    /* Legal Consent Accordion (Clean Toss style) */
-    .consent-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .consent-item {
+    /* Legal Consent Compact Rows */
+    .consent-row {
+      padding: 12px 14px;
       border: 1px solid var(--line);
       border-radius: var(--radius-md);
-      padding: 13px 14px;
-      background: #fafbfc;
+      background: var(--white);
+      margin-bottom: 8px;
     }
-    .consent-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .consent-check {
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
-      cursor: pointer;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--ink);
-    }
-    .consent-check input {
-      margin-top: 3px;
-      width: 17px;
-      height: 17px;
-      accent-color: var(--blue);
-      flex-shrink: 0;
-    }
-    .tag-req { color: var(--blue); font-weight: 700; margin-right: 4px; }
-    .tag-opt { color: var(--green); font-weight: 700; margin-right: 4px; }
-    .consent-summary {
-      margin: 5px 0 0 26px;
-      font-size: 12px;
-      color: var(--ink-2);
-    }
-    .consent-detail {
-      display: none;
-      margin: 8px 0 0 26px;
-      padding-top: 8px;
-      border-top: 1px solid var(--line);
-      font-size: 12px;
-      color: var(--ink-2);
-      line-height: 1.6;
-    }
+    .consent-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .consent-check { display: flex; align-items: flex-start; gap: 9px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+    .consent-check input { width: 17px; height: 17px; margin-top: 2px; accent-color: var(--obsidian); flex-shrink: 0; }
+    .consent-note { font-size: 12px; color: var(--ink-2); margin: 4px 0 0 26px; }
+    .consent-detail { display: none; font-size: 12px; color: var(--ink-2); margin: 8px 0 0 26px; padding-top: 8px; border-top: 1px solid var(--line); line-height: 1.6; }
     .consent-detail.open { display: block; }
 
-    /* Buttons */
-    .btn {
-      appearance: none;
-      border: 1px solid transparent;
-      border-radius: 11px;
-      padding: 12px 16px;
-      font-family: inherit;
-      font-size: 14.5px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      transition: background 0.14s, border-color 0.14s, opacity 0.14s;
-      white-space: nowrap;
-    }
-    .btn-primary { background: var(--blue); color: var(--white); }
-    .btn-primary:hover { background: var(--blue-hover); }
-    .btn-dark { background: var(--ink); color: var(--white); }
-    .btn-dark:hover { background: #2c3542; }
-    .btn-line { background: var(--white); color: var(--ink); border-color: var(--line-strong); }
-    .btn-line:hover { background: var(--bg); }
-    .btn-sm { padding: 8px 12px; font-size: 13px; border-radius: 9px; }
-    .btn-block { width: 100%; }
-
-    .action-stack {
+    /* ===== MODULE 2: BUILDFORCE DAILY GONGSOO CALENDAR ===== */
+    .cal-layout {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 16px;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 18px;
+      align-items: start;
     }
-    .action-stack .full { grid-column: 1 / -1; }
+    @media (max-width: 820px) { .cal-layout { grid-template-columns: 1fr; } }
 
-    /* ===== A4 Standard Resume Sheet (Zero Broken Word Wrap!) ===== */
-    .preview-sticky { position: sticky; top: 76px; }
-    .sheet {
-      background: var(--white);
-      border: 1px solid var(--line-strong);
-      border-radius: 10px;
-      padding: 24px 22px;
-      font-size: 12.5px;
-      color: #111827;
-    }
-    .sheet-title {
-      text-align: center;
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      margin: 0;
-    }
-    .sheet-sub {
-      text-align: center;
-      font-size: 11.5px;
-      color: var(--ink-3);
-      margin: 4px 0 16px;
-    }
-    .doc-table {
-      width: 100%;
-      border-collapse: collapse;
-      table-layout: fixed;
-      margin-bottom: 12px;
-    }
-    .doc-table th, .doc-table td {
-      border: 1px solid #cbd5e1;
-      padding: 8px 10px;
-      text-align: left;
-      vertical-align: middle;
-      word-break: keep-all;
-    }
-    .doc-table th {
-      background: #f8fafc;
-      font-weight: 700;
-      color: #334155;
-      width: 22%;
-      white-space: nowrap;
-      font-size: 12px;
-    }
-    .doc-table td {
-      width: 28%;
-      font-size: 12.5px;
-      color: #111827;
-    }
-    .doc-sec {
-      font-size: 12.5px;
-      font-weight: 800;
-      color: #111827;
-      margin: 14px 0 6px;
-      padding-left: 8px;
-      border-left: 3px solid var(--ink);
-    }
-
-    /* ===== Calculator (Toss-Style Big Number) ===== */
-    .pay-hero {
-      padding: 22px;
-      border-radius: var(--radius-lg);
-      background: var(--white);
-      border: 1px solid var(--line);
+    .cal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       margin-bottom: 14px;
     }
-    .pay-label { font-size: 13px; font-weight: 600; color: var(--ink-2); }
-    .pay-amount {
-      font-size: 34px;
-      font-weight: 800;
-      letter-spacing: -1px;
-      color: var(--ink);
-      margin: 4px 0 8px;
+    .cal-month { font-size: 18px; font-weight: 800; letter-spacing: -0.4px; }
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-3);
+      margin-bottom: 8px;
     }
-    .pay-meta-row {
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+    .cal-cell {
+      aspect-ratio: 1 / 1.05;
+      border-radius: 12px;
+      border: 1.5px solid transparent;
+      background: var(--bg);
+      padding: 6px 4px;
       display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-      font-size: 13px;
-      color: var(--ink-2);
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: all 0.12s;
+      font-family: inherit;
     }
-    .pay-meta-row strong { color: var(--ink); }
-    .deduct-row {
+    .cal-cell.empty { background: transparent; cursor: default; }
+    .cal-cell:not(.empty):hover { border-color: var(--line-strong); }
+    .cal-cell.selected { border-color: var(--obsidian); background: var(--white); box-shadow: var(--shadow-sm); }
+    .cal-day-num { font-size: 12.5px; font-weight: 700; color: var(--ink-2); }
+    .cal-cell.sun .cal-day-num { color: var(--red); }
+    .cal-cell.sat .cal-day-num { color: var(--blue); }
+    .g-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+      line-height: 1.2;
+    }
+    .g-10 { background: var(--blue-soft); color: var(--blue); }
+    .g-15 { background: var(--obsidian); color: #fff; }
+    .g-20 { background: var(--violet-soft); color: var(--violet); }
+    .g-05 { background: var(--green-soft); color: var(--green); }
+    .g-00 { color: var(--ink-3); font-weight: 500; }
+
+    .stamp-bar {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
       display: flex;
       justify-content: space-between;
-      padding: 10px 0;
-      border-bottom: 1px solid #f2f4f6;
-      font-size: 13.5px;
-    }
-    .deduct-row:last-child { border-bottom: none; }
-    .neg { color: var(--red); font-weight: 700; }
-
-    /* Wage Benchmark Cards (Mobile-first) */
-    .wage-list {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      align-items: center;
+      flex-wrap: wrap;
       gap: 10px;
     }
-    @media (max-width: 640px) { .wage-list { grid-template-columns: 1fr; } }
-    .wage-item {
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      padding: 14px;
-      background: #fafbfc;
-    }
-    .wage-trade { font-size: 14.5px; font-weight: 700; color: var(--ink); }
-    .wage-nums {
-      display: flex;
-      gap: 12px;
-      margin-top: 8px;
-      font-size: 13px;
-      color: var(--ink-2);
-      flex-wrap: wrap;
-    }
-    .wage-nums strong { color: var(--ink); }
-    .wage-note { font-size: 12px; color: var(--ink-3); margin-top: 6px; }
-
-    /* ===== B2B Portal ===== */
-    .b2b-bar {
+    .stamp-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+    .stamp-btn {
+      appearance: none;
+      border: 1.5px solid var(--line);
       background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      padding: 18px 20px;
-      margin-bottom: 16px;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .stamp-btn.active { background: var(--obsidian); border-color: var(--obsidian); color: #fff; }
+
+    .pay-big {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin: 4px 0 8px;
+    }
+    .ledger-row {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 14px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13.5px;
     }
-    .pass-pill {
-      display: inline-flex;
+    .ledger-row:last-child { border-bottom: none; }
+
+    /* ===== MODULE 3: RIGUP COMPLIANCE CREDENTIAL WALLET ===== */
+    .wallet-bar-bg {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      overflow: hidden;
+      margin: 12px 0 6px;
+    }
+    .wallet-bar-fill {
+      height: 100%;
+      background: var(--green);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .cred-card {
+      background: var(--white);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      display: flex;
       align-items: center;
-      gap: 6px;
-      font-size: 12.5px;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      transition: border-color 0.14s, background 0.14s;
+      margin-bottom: 10px;
+    }
+    .cred-card:hover { border-color: var(--ink-3); }
+    .cred-card.verified { border-color: #a7e3c9; background: #fbfefd; }
+    .cred-title { font-size: 15px; font-weight: 700; color: var(--ink); }
+    .cred-meta { font-size: 12.5px; color: var(--ink-2); margin-top: 2px; }
+    .cred-pill {
+      font-size: 12px;
       font-weight: 700;
       padding: 5px 10px;
       border-radius: 999px;
-      background: var(--bg);
-      color: var(--ink-2);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
-    .pass-pill.active { background: var(--green-soft); color: var(--green); }
-    .pass-pill.paused { background: var(--amber-soft); color: var(--amber); }
+    .cred-pill.ok { background: var(--green-soft); color: var(--green); }
+    .cred-pill.miss { background: var(--surface-soft); color: var(--ink-2); }
 
-    .talent-grid {
+    /* ===== MODULE 4: B2B COMMAND CENTER (MAP + MATCH % + RED X + SAM BRIDGE) ===== */
+    .b2b-top-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 820px) { .b2b-top-grid { grid-template-columns: 1fr; } }
+
+    .map-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .map-svg-wrap {
+      background: #f4f7fb;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+    }
+    .map-pin { cursor: pointer; transition: transform 0.15s; }
+    .map-pin:hover { opacity: 0.92; }
+
+    .cand-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
-      margin-top: 14px;
     }
-    @media (max-width: 780px) { .talent-grid { grid-template-columns: 1fr; } }
-    .t-card {
+    @media (max-width: 780px) { .cand-grid { grid-template-columns: 1fr; } }
+    .cand-card {
       background: var(--white);
       border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
+      border-radius: var(--radius-xl);
       padding: 18px;
       display: flex;
       flex-direction: column;
       gap: 10px;
+      box-shadow: var(--shadow-sm);
     }
-    .t-card.suppressed {
-      background: #fffcf5;
-      border-color: #f3d9a4;
-    }
-    .t-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
-    .t-name { font-size: 16px; font-weight: 800; color: var(--ink); }
-    .t-role { font-size: 13.5px; font-weight: 700; color: var(--blue); margin-top: 2px; }
-    .t-sub { font-size: 12.5px; color: var(--ink-2); margin-top: 3px; }
-    .status-chip {
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 4px 9px;
+    .cand-card.suppressed { background: #fffdf7; border-color: #f0d7a0; }
+
+    .match-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 4px 10px;
       border-radius: 999px;
       white-space: nowrap;
-      flex-shrink: 0;
     }
-    .status-chip.on { background: var(--green-soft); color: var(--green); }
-    .status-chip.off { background: var(--bg); color: var(--ink-2); }
-    .status-chip.sup { background: var(--amber-soft); color: var(--amber); }
+    .match-high { background: var(--green-soft); color: var(--green); }
+    .match-mid { background: var(--blue-soft); color: var(--blue); }
+    .match-low { background: var(--amber-soft); color: var(--amber); }
 
-    .t-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-    .t-tag {
+    .criteria-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .crit {
       font-size: 12px;
       font-weight: 600;
       padding: 4px 8px;
-      border-radius: 6px;
-      background: var(--bg);
-      color: var(--ink-2);
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
-    .t-hist {
-      font-size: 13px;
-      color: var(--ink-2);
-      background: #fafbfc;
-      border-radius: 9px;
-      padding: 10px 12px;
-      line-height: 1.5;
+    .crit.ok { background: var(--bg); color: var(--ink-2); }
+    .crit.miss { background: var(--red-soft); color: var(--red); font-weight: 700; }
+
+    /* ===== Modals (A4 Preview / Paste / Sam Contact Bridge) ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(20, 20, 19, 0.48);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
     }
-    .t-foot {
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      width: 100%;
+      max-width: 620px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+    }
+    .modal-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      padding-top: 6px;
-      border-top: 1px solid #f2f4f6;
-      margin-top: auto;
+      margin-bottom: 14px;
     }
-    .t-phone { font-size: 13px; font-weight: 600; color: var(--ink-2); }
-    .t-phone.open { color: var(--green); font-weight: 700; }
+    .close-btn {
+      width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line);
+      background: var(--white); cursor: pointer; font-size: 16px; color: var(--ink-2);
+    }
+
+    /* A4 Sheet inside Modal */
+    .doc-table { width: 100%; border-collapse: collapse; table-layout: fixed; margin-bottom: 10px; font-size: 12.5px; }
+    .doc-table th, .doc-table td { border: 1px solid #cbd5e1; padding: 7px 9px; text-align: left; word-break: keep-all; }
+    .doc-table th { background: #f8fafc; width: 22%; white-space: nowrap; color: #334155; }
+    .doc-sec { font-size: 12.5px; font-weight: 800; margin: 12px 0 6px; padding-left: 8px; border-left: 3px solid var(--ink); }
 
     /* ===== Mobile Fixed Bottom Tab Bar ===== */
     .bottom-nav {
       display: none;
       position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 50;
-      background: rgba(255,255,255,0.96);
-      backdrop-filter: blur(12px);
+      left: 0; right: 0; bottom: 0; z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(16px);
       border-top: 1px solid var(--line);
       padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
     }
     .bottom-nav-inner {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       max-width: 480px;
       margin: 0 auto;
     }
     .bnav-btn {
-      appearance: none;
-      border: none;
-      background: none;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      padding: 6px 4px;
-      font-family: inherit;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--ink-3);
-      cursor: pointer;
+      appearance: none; border: none; background: none;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      padding: 6px 2px; font-family: inherit; font-size: 11px; font-weight: 600; color: var(--ink-3); cursor: pointer;
     }
-    .bnav-btn.active { color: var(--ink); font-weight: 700; }
-    @media (max-width: 760px) {
-      .bottom-nav { display: block; }
-    }
+    .bnav-btn.active { color: var(--ink); font-weight: 800; }
+    @media (max-width: 720px) { .bottom-nav { display: block; } }
 
-    /* Footer */
-    .footer {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0 18px 90px;
-      font-size: 12px;
-      color: var(--ink-3);
-      line-height: 1.6;
-    }
-
-    /* Toast */
     .toast {
-      position: fixed;
-      left: 50%;
-      bottom: 76px;
-      transform: translateX(-50%);
-      background: rgba(25, 31, 40, 0.94);
-      color: var(--white);
-      padding: 11px 18px;
-      border-radius: 12px;
-      font-size: 13.5px;
-      font-weight: 600;
-      box-shadow: 0 10px 28px rgba(0,0,0,0.22);
-      display: none;
-      z-index: 100;
-      max-width: 92vw;
-      text-align: center;
+      position: fixed; left: 50%; bottom: 78px; transform: translateX(-50%);
+      background: rgba(20, 20, 19, 0.94); color: #fff; padding: 11px 18px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; box-shadow: 0 10px 28px rgba(0,0,0,0.22);
+      display: none; z-index: 120; max-width: 92vw; text-align: center;
     }
     .toast.show { display: block; }
 
+    .legal-foot {
+      max-width: 960px; margin: 16px auto 0; padding: 16px 18px 80px;
+      font-size: 12px; color: var(--ink-3); line-height: 1.6; text-align: center;
+    }
+
     @media print {
       body * { visibility: hidden; }
-      #resumeSheet, #resumeSheet * { visibility: visible; }
-      #resumeSheet {
-        position: fixed;
-        inset: 0;
-        border: none;
-        padding: 10mm;
-      }
+      #a4Sheet, #a4Sheet * { visibility: visible; }
+      #a4Sheet { position: fixed; inset: 0; padding: 10mm; background: #fff; }
     }
   </style>
 </head>
 <body>
-  <!-- Clean Top App Bar -->
-  <header class="header">
-    <div class="header-inner">
+  <!-- Ultra-Clean Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
       <a href="#top" class="brand" onclick="return false;">
-        <span class="brand-mark">공수<span>PRO</span></span>
-        <span class="brand-loc">평택·용인</span>
+        <span>공수PRO</span>
+        <span class="brand-dot" id="dbDot" title="DB 상태"></span>
+        <span class="brand-loc" id="dbBadgeText">평택·용인</span>
       </a>
 
-      <nav class="desktop-nav" aria-label="주 메뉴">
-        <button class="nav-link active" data-view="resume">이력서 변환</button>
-        <button class="nav-link" data-view="calc">공수·실수령 계산</button>
-        <button class="nav-link" data-view="b2b">협력사 인재 검색 (<span id="navPoolCount">6</span>)</button>
+      <nav class="top-tabs" aria-label="메인 메뉴">
+        <button type="button" class="top-tab active" data-view="onboard">30초 등록</button>
+        <button type="button" class="top-tab" data-view="calendar">공수 달력</button>
+        <button type="button" class="top-tab" data-view="wallet">서류 지갑</button>
+        <button type="button" class="top-tab" data-view="b2b">협력사 채용 (<span id="topPoolCount">6</span>)</button>
       </nav>
 
-      <div class="mode-switch" role="group" aria-label="사용자 모드 전환">
-        <button class="mode-btn active" id="modeWorker">기술자</button>
-        <button class="mode-btn" id="modeEmployer">협력사</button>
-      </div>
+      <button type="button" class="mode-pill" id="btnQuickMode">기업용</button>
     </div>
   </header>
 
-  <main class="main">
-    <!-- ==================== VIEW 1: RESUME CONVERTER & POOL ==================== -->
-    <section class="view active" id="view-resume">
-      <div class="page-head">
-        <div>
-          <h1 class="page-title">현장 경력 올리면, 협력사 제출용 이력서 바로 뽑아드려요</h1>
-          <p class="page-sub">삼성 평택·SK 용인 협력사 표준 양식 그대로 · 가입 없이 무료, 연락처는 수락 전 비공개</p>
+  <main class="stage">
+    <!-- ==================== VIEW 1: 30-SECOND 3-STEP ONBOARDING (BlueRecruit + Skillit) ==================== -->
+    <section class="view active" id="view-onboard">
+      <div class="narrow-stage">
+        <div class="step-bar">
+          <div class="step-seg done" id="seg1"></div>
+          <div class="step-seg" id="seg2"></div>
+          <div class="step-seg" id="seg3"></div>
         </div>
-        <span class="db-indicator" id="dbBadge"><span class="dot" id="dbDot"></span><span id="dbBadgeText">연결 확인 중</span></span>
-      </div>
 
-      <div class="split">
-        <!-- Left Column: Mobile-first Input Flow -->
-        <div>
-          <!-- Step 1: File / Paste -->
-          <div class="card">
-            <div class="section-label">
-              <span>1. 기존 이력서 파일 또는 카톡 경력 불러오기</span>
-              <span style="font-size:12px;color:var(--ink-3);font-weight:500;">선택 입력</span>
-            </div>
-
-            <div class="upload-box" id="dropZone">
-              <div class="upload-left">
-                <div class="upload-ico" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                </div>
-                <div style="min-width:0;">
-                  <div class="upload-title" id="uploadTitle">엑셀(.xlsx · .xls) · 워드(.docx) 파일 올리기</div>
-                  <div class="upload-desc" id="uploadDesc">브라우저 안에서 바로 변환되며 동의 없이는 서버에 저장되지 않습니다.</div>
-                </div>
-              </div>
-              <label class="btn btn-line btn-sm" style="margin:0;cursor:pointer;flex-shrink:0;">
-                파일 선택
-                <input type="file" id="resumeFileInput" accept=".xlsx,.xls,.docx,.txt,.csv" style="display:none;" />
-              </label>
-            </div>
-
-            <div class="paste-toggle-row">
-              <button type="button" class="text-btn" id="btnTogglePaste">카톡·메모장 텍스트 붙여넣기</button>
-              <button type="button" class="text-btn" id="btnQuickExample">예시 경력 채워보기</button>
-            </div>
-
-            <div class="paste-drawer" id="pasteDrawer">
-              <textarea id="rawPaste" rows="3" placeholder="예: 홍길동 010-1234-5678 / 반도체 특수배관 기공 9년 / 삼성 평택 P3·P4 / 용접기능사, 기초안전이수증 / 일당 27만 / 평택 자차출퇴근 숙소불필요 / 2027-01-15 투입가능"></textarea>
-              <div style="margin-top:8px;display:flex;justify-content:flex-end;">
-                <button type="button" class="btn btn-dark btn-sm" id="btnAutoParse">입력칸 자동 채우기</button>
-              </div>
-            </div>
+        <!-- STEP 1 -->
+        <div class="step-pane" id="step-1">
+          <div class="step-eyebrow">
+            <span>STEP 1 / 3</span>
+            <span>가입 없음 · 100% 무료</span>
           </div>
+          <h1 class="step-heading">기존 이력서가 있으신가요?</h1>
+          <p class="step-sub">파일을 올리거나, 없어도 3초 터치만으로 삼성·SK 협력사 표준 이력서를 만들어 드려요.</p>
 
-          <!-- Step 2: Essential High-Tech Profile -->
-          <div class="card">
-            <div class="section-label"><span>2. 현장 기본 정보 및 투입 조건</span></div>
-
-            <div class="field full" style="margin-bottom:14px;">
-              <label>전문 공종</label>
-              <div class="chips" id="tradeChips">
-                <button type="button" class="chip active" data-trade="반도체 특수배관">반도체 특수배관</button>
-                <button type="button" class="chip" data-trade="클린룸 덕트">클린룸 덕트</button>
-                <button type="button" class="chip" data-trade="전기·계장">전기·계장</button>
-                <button type="button" class="chip" data-trade="기계·설비">기계·설비</button>
-                <button type="button" class="chip" data-trade="안전관리자">안전관리자</button>
-                <button type="button" class="chip" data-trade="QA/QC">QA/QC</button>
-                <button type="button" class="chip" data-trade="공무·시공관리">공무·시공관리</button>
+          <label class="choice-card" id="uploadTriggerCard" for="resumeFileInput">
+            <div style="display:flex;align-items:center;gap:14px;">
+              <div class="choice-ico">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
               </div>
-              <input type="hidden" id="fTrade" value="반도체 특수배관" />
-            </div>
-
-            <div class="form-grid">
-              <div class="field">
-                <label for="fName">성명</label>
-                <input class="input" type="text" id="fName" value="김민수" />
-              </div>
-              <div class="field">
-                <label for="fPhone">연락처 (수락 전 비공개)</label>
-                <input class="input tabular" type="tel" id="fPhone" value="010-4821-7790" />
-              </div>
-              <div class="field">
-                <label for="fGrade">직급 · 등급</label>
-                <select id="fGrade">
-                  <option value="조공">조공</option>
-                  <option value="준기공">준기공</option>
-                  <option value="기공" selected>기공 (숙련)</option>
-                  <option value="반장/팀장">반장 · 팀장</option>
-                  <option value="현장 관리자">현장 관리자 (대리~과장)</option>
-                  <option value="현장 소장">현장 소장 · 총괄</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="fYears">현장 경력 (년)</label>
-                <input class="input tabular" type="number" id="fYears" min="0" max="50" value="9" />
-              </div>
-              <div class="field">
-                <label for="fWage">희망 일당 (만원)</label>
-                <input class="input tabular" type="number" id="fWage" min="10" max="100" value="27" />
-              </div>
-              <div class="field">
-                <label for="fAvailDate">투입 가능일</label>
-                <input class="input tabular" type="date" id="fAvailDate" value="2027-01-10" />
-              </div>
-              <div class="field full">
-                <label for="fRegion">희망 출퇴근 권역</label>
-                <select id="fRegion">
-                  <option value="평택·고덕 (삼성 P3/P4)" selected>평택·고덕 (삼성 P3/P4)</option>
-                  <option value="용인·처인 (SK 클러스터)">용인·처인 (SK 클러스터)</option>
-                  <option value="평택·용인 모두 가능">평택·용인 모두 가능</option>
-                  <option value="화성·기흥 (삼성)">화성·기흥 (삼성)</option>
-                  <option value="이천·청주 (SK하이닉스)">이천·청주 (SK하이닉스)</option>
-                  <option value="거제·울산 (플랜트)">거제·울산 (플랜트)</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="fHousing">숙소 필요 여부</label>
-                <select id="fHousing">
-                  <option value="숙소 불필요 (자택 통근)" selected>숙소 불필요 (자택 통근)</option>
-                  <option value="숙소 제공 필요">숙소 제공 필요</option>
-                  <option value="숙소비 지원 시 자체 해결">숙소비 지원 시 자체 해결</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="fCar">자차 출퇴근</label>
-                <select id="fCar">
-                  <option value="자차 보유" selected>자차 보유 (출퇴근 가능)</option>
-                  <option value="자차 없음">자차 없음 (셔틀·카풀 필요)</option>
-                </select>
-              </div>
-
-              <div class="field full">
-                <label>보유 이수증 · 자격증</label>
-                <div class="chips" id="certChips">
-                  <label class="chip blue active"><input type="checkbox" value="기초안전보건교육 이수증" checked />기초안전이수증</label>
-                  <label class="chip blue active"><input type="checkbox" value="삼성 안전이수(G-Pass)" checked />삼성 G-Pass</label>
-                  <label class="chip blue"><input type="checkbox" value="SK 안전이수" />SK 안전이수</label>
-                  <label class="chip blue active"><input type="checkbox" value="특수용접기능사(TIG/오비탈)" checked />특수용접(TIG)</label>
-                  <label class="chip blue"><input type="checkbox" value="배관기능사/산업기사" />배관기능사</label>
-                  <label class="chip blue"><input type="checkbox" value="산업안전기사/산업기사" />산업안전기사</label>
-                  <label class="chip blue"><input type="checkbox" value="전기기사/기능사" />전기기사</label>
-                  <label class="chip blue"><input type="checkbox" value="QA·QC/비파괴 자격" />QA·QC/비파괴</label>
-                </div>
-              </div>
-
-              <div class="field full">
-                <label for="fHistory">주요 참여 현장 및 경력</label>
-                <textarea id="fHistory" rows="3">- 삼성전자 평택 P4 Ph1 (2025.03~2026.12) / 클린룸 특수 가스배관(SUS EP) 오비탈 용접
-- 삼성전자 평택 P3 (2023.01~2025.02) / 케미컬·초순수(UPW) 배관 기공
-- SK하이닉스 이천 M16 (2020.06~2022.11) / 메인 배관 설치 및 테스트</textarea>
-              </div>
-            </div>
-          </div>
-
-          <!-- Step 3: Available Switch & Legal Consent -->
-          <div class="card">
-            <div class="section-label"><span>3. 투입 가능 설정 및 약관 동의</span></div>
-
-            <div class="avail-row on" id="availRow">
               <div>
-                <div class="avail-title">투입 가능 스위치</div>
-                <div class="avail-sub">켜두면 조건 맞는 협력사 제안만 받습니다. 수락 전 연락처 비공개.</div>
+                <div class="choice-title" id="uploadCardTitle">엑셀·워드 이력서 1초 올리기</div>
+                <div class="choice-desc" id="uploadCardDesc">.xlsx · .xls · .docx 자동 변환 (동의 전 서버 미전송)</div>
               </div>
-              <label class="switch">
-                <input type="checkbox" id="fAvailableSwitch" checked />
-                <span class="switch-track"></span>
+            </div>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+            <input type="file" id="resumeFileInput" accept=".xlsx,.xls,.docx,.txt,.csv" style="display:none;" />
+          </label>
+
+          <button type="button" class="choice-card selected" id="btnNoResumeMode">
+            <div style="display:flex;align-items:center;gap:14px;">
+              <div class="choice-ico">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              </div>
+              <div>
+                <div class="choice-title">이력서 없음 · 태그 3초 터치로 끝내기</div>
+                <div class="choice-desc">공종·경력만 고르면 표준 이력서(.docx)까지 자동 생성</div>
+              </div>
+            </div>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+
+          <!-- Tactile No-Resume Tag Selector (BlueRecruit style) -->
+          <div class="card" id="quickTagCard">
+            <span class="field-label">어떤 공종 일을 하시나요?</span>
+            <div class="chip-wrap" id="tradePills" style="margin-bottom:18px;">
+              <button type="button" class="pill-btn active" data-trade="반도체 특수배관">반도체 특수배관</button>
+              <button type="button" class="pill-btn" data-trade="클린룸 덕트">클린룸 덕트</button>
+              <button type="button" class="pill-btn" data-trade="전기·계장">전기·계장</button>
+              <button type="button" class="pill-btn" data-trade="안전관리자">안전관리자</button>
+              <button type="button" class="pill-btn" data-trade="QA/QC">QA/QC</button>
+              <button type="button" class="pill-btn" data-trade="공무·시공관리">공무·시공관리</button>
+            </div>
+
+            <span class="field-label">숙련 등급</span>
+            <div class="chip-wrap" id="gradePills" style="margin-bottom:18px;">
+              <button type="button" class="pill-btn" data-grade="조공">조공</button>
+              <button type="button" class="pill-btn" data-grade="준기공">준기공</button>
+              <button type="button" class="pill-btn active" data-grade="기공">기공</button>
+              <button type="button" class="pill-btn" data-grade="반장/팀장">반장·팀장</button>
+              <button type="button" class="pill-btn" data-grade="현장 관리자">현장 관리자</button>
+            </div>
+
+            <span class="field-label">현장 경력</span>
+            <div class="stepper-row">
+              <button type="button" class="step-circle" id="btnYearMinus">−</button>
+              <div class="step-big-num tabular"><span id="lblYears">9</span>년</div>
+              <button type="button" class="step-circle" id="btnYearPlus">+</button>
+            </div>
+          </div>
+
+          <div style="margin-top:16px;display:flex;flex-direction:column;gap:10px;align-items:center;">
+            <button type="button" class="btn btn-obsidian btn-block" id="btnStep1Next">다음으로 (출퇴근·단가 선택)</button>
+            <button type="button" class="link-muted" id="btnOpenPasteModal">카톡에 적어둔 경력 텍스트 붙여넣기</button>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="step-pane" id="step-2" style="display:none;">
+          <div class="step-eyebrow">
+            <span>STEP 2 / 3</span>
+            <button type="button" class="link-muted" id="btnBackTo1">이전 단계</button>
+          </div>
+          <h1 class="step-heading">어디서, 어떤 조건으로 일하시나요?</h1>
+          <p class="step-sub">조건이 맞는 평택·용인 협력사만 매칭률을 계산해 보여줘요.</p>
+
+          <div class="card">
+            <span class="field-label">희망 현장 권역</span>
+            <div class="chip-wrap" id="regionPills" style="margin-bottom:18px;">
+              <button type="button" class="pill-btn active" data-region="평택·고덕 (삼성 P3/P4)">평택 고덕 (삼성)</button>
+              <button type="button" class="pill-btn" data-region="용인·처인 (SK 클러스터)">용인 원삼 (SK)</button>
+              <button type="button" class="pill-btn" data-region="평택·용인 모두 가능">평택·용인 둘 다</button>
+              <button type="button" class="pill-btn" data-region="화성·기흥 (삼성)">화성·기흥</button>
+              <button type="button" class="pill-btn" data-region="이천·청주 (SK하이닉스)">이천·청주</button>
+            </div>
+
+            <span class="field-label">숙소 필요 여부</span>
+            <div class="seg-2" style="margin-bottom:16px;">
+              <button type="button" class="seg-btn active" data-housing="숙소 불필요 (자택 통근)">자택 통근 (불필요)</button>
+              <button type="button" class="seg-btn" data-housing="숙소 제공 필요">숙소 제공 필요</button>
+            </div>
+
+            <span class="field-label">자차 출퇴근</span>
+            <div class="seg-2" style="margin-bottom:18px;">
+              <button type="button" class="seg-btn active" data-car="자차 보유">자차 있음</button>
+              <button type="button" class="seg-btn" data-car="자차 없음">셔틀·카풀 필요</button>
+            </div>
+
+            <span class="field-label">희망 일당 (1공수 기준)</span>
+            <div class="stepper-row" style="margin-bottom:18px;">
+              <button type="button" class="step-circle" id="btnWageMinus">−</button>
+              <div class="step-big-num tabular"><span id="lblWage">27</span>만원</div>
+              <button type="button" class="step-circle" id="btnWagePlus">+</button>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1.3fr;gap:8px;">
+              <div>
+                <span class="field-label">성명</span>
+                <input class="clean-input" type="text" id="fName" value="김민수" placeholder="홍길동" />
+              </div>
+              <div>
+                <span class="field-label">연락처 (수락 전 비공개)</span>
+                <input class="clean-input tabular" type="tel" id="fPhone" value="010-4821-7790" placeholder="010-0000-0000" />
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:16px;">
+            <button type="button" class="btn btn-obsidian btn-block" id="btnStep2Next">마지막 확인하기</button>
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="step-pane" id="step-3" style="display:none;">
+          <div class="step-eyebrow">
+            <span>STEP 3 / 3</span>
+            <button type="button" class="link-muted" id="btnBackTo2">조건 수정</button>
+          </div>
+          <h1 class="step-heading">준비 끝! 바로 투입 가능하신가요?</h1>
+          <p class="step-sub">표준 이력서(.docx)는 지금 바로 받을 수 있고, 스위치를 켜면 조건 맞는 제안만 와요.</p>
+
+          <!-- Digital Craft Pass -->
+          <div class="craft-pass">
+            <div class="pass-top">
+              <span class="pass-brand">GONGSU PRO · DIGITAL PASS</span>
+              <span class="pass-live" id="passLiveChip">● 투입 가능</span>
+            </div>
+            <div class="pass-name" id="passName">김민수</div>
+            <div class="pass-role" id="passRole">반도체 특수배관 · 기공 (9년)</div>
+            <div class="pass-grid">
+              <div>
+                <div class="pass-k">희망 권역</div>
+                <div class="pass-v" id="passRegion">평택 고덕</div>
+              </div>
+              <div>
+                <div class="pass-k">희망 일당</div>
+                <div class="pass-v tabular" id="passWage">27만원</div>
+              </div>
+              <div>
+                <div class="pass-k">안전 서류</div>
+                <div class="pass-v tabular" id="passCertCnt">4 / 5 등록</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Available Switch -->
+          <div class="toggle-row">
+            <div>
+              <div style="font-size:14.5px;font-weight:800;">투입 가능 스위치</div>
+              <div style="font-size:12.5px;color:var(--ink-2);margin-top:2px;">채용 확정 시 90일간 타사 검색에서 자동 비공개돼요.</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="fAvailableSwitch" checked />
+              <span class="switch-track"></span>
+            </label>
+          </div>
+
+          <!-- Pickle #31 Exact Legal Split Consent -->
+          <div class="consent-row">
+            <div class="consent-top">
+              <label class="consent-check">
+                <input type="checkbox" id="consentRequired" checked />
+                <span>[필수] 표준 이력서(.docx) 변환 수집·이용 동의</span>
               </label>
+              <button type="button" class="link-muted" data-acc="accReq" style="font-size:12px;">전문</button>
             </div>
-
-            <div class="consent-list" style="margin-top:12px;">
-              <div class="consent-item">
-                <div class="consent-top">
-                  <label class="consent-check">
-                    <input type="checkbox" id="consentRequired" checked />
-                    <span><span class="tag-req">[필수]</span>이력서 양식 변환 수집·이용 동의</span>
-                  </label>
-                  <button type="button" class="text-btn" data-toggle-detail="detReq" style="font-size:12px;flex-shrink:0;">내용 보기</button>
-                </div>
-                <div class="consent-summary">표준 이력서(.docx) 생성 후 즉시 파기 (선택 동의 시 제외)</div>
-                <div class="consent-detail" id="detReq">
-                  · 항목: 성명, 연락처, 경력, 자격증, 학력, 증명사진<br />
-                  · 목적: 요청하신 표준 이력서(.docx / PDF) 생성 및 다운로드<br />
-                  · 보유기간: 변환·다운로드 완료 후 즉시 파기 (선택 동의 시 제외)
-                </div>
-              </div>
-
-              <div class="consent-item">
-                <div class="consent-top">
-                  <label class="consent-check">
-                    <input type="checkbox" id="consentOptional" checked />
-                    <span><span class="tag-opt">[선택]</span>현장 인재풀 등록 및 협력사 열람 동의</span>
-                  </label>
-                  <button type="button" class="text-btn" data-toggle-detail="detOpt" style="font-size:12px;flex-shrink:0;">내용 보기</button>
-                </div>
-                <div class="consent-summary">동의하지 않아도 무료 이력서 변환은 100% 이용 가능 · 채용 확정 시 3개월 자동 비공개</div>
-                <div class="consent-detail" id="detOpt">
-                  · 안내: 동의하지 않으셔도 무료 이력서 양식 변환 기능은 100% 정상 이용 가능합니다.<br />
-                  · 항목: 직종, 경력 연수, 자격증·기초안전이수증, 희망 단가, 투입 가능 시점, 출퇴근 권역·숙소 필요 여부, 연락처(수락 시 공개)<br />
-                  · 제공받는 자: 본 플랫폼 정식 가입 구인 기업·협력사<br />
-                  · 보유기간: 동의일로부터 1년 (채용 확정 시 3개월 검색 자동 비공개)
-                </div>
-              </div>
-            </div>
-
-            <div class="action-stack">
-              <button type="button" class="btn btn-primary full" id="btnDownloadDocx">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                표준 이력서(.docx) 무료 받기
-              </button>
-              <button type="button" class="btn btn-line" id="btnPrintPdf">PDF 인쇄 · 저장</button>
-              <button type="button" class="btn btn-dark" id="btnRegisterPool">인재풀에 등록하기</button>
+            <div class="consent-note">변환 완료 후 즉시 파기 (선택 동의 시 제외)</div>
+            <div class="consent-detail" id="accReq">
+              항목: 성명, 연락처, 경력, 자격증, 학력, 증명사진 / 목적: 표준 이력서(.docx) 생성 및 다운로드 / 보유기간: 변환·다운로드 완료 후 즉시 파기 (선택 동의 시 제외)
             </div>
           </div>
-        </div>
 
-        <!-- Right Column: Crisp A4 Preview -->
-        <div class="preview-sticky">
-          <div class="card">
-            <div class="section-label">
-              <span>제출용 표준 이력서 미리보기</span>
-              <span class="status-chip on" id="pvAvailChip">투입 가능</span>
+          <div class="consent-row">
+            <div class="consent-top">
+              <label class="consent-check">
+                <input type="checkbox" id="consentOptional" checked />
+                <span>[선택] 평택·용인 인재풀 등록 및 협력사 열람 동의</span>
+              </label>
+              <button type="button" class="link-muted" data-acc="accOpt" style="font-size:12px;">전문</button>
             </div>
-
-            <div class="sheet" id="resumeSheet">
-              <h2 class="sheet-title">현장 기술자 이력서</h2>
-              <div class="sheet-sub">하이테크·플랜트 협력사 제출 표준 양식 · 공수PRO</div>
-
-              <table class="doc-table">
-                <tr>
-                  <th>성명</th>
-                  <td id="pvName">김민수</td>
-                  <th>연락처</th>
-                  <td class="tabular" id="pvPhone">010-4821-7790</td>
-                </tr>
-                <tr>
-                  <th>전문 공종</th>
-                  <td id="pvTrade">반도체 특수배관</td>
-                  <th>등급 · 경력</th>
-                  <td id="pvGradeYears">기공 / 9년</td>
-                </tr>
-                <tr>
-                  <th>희망 권역</th>
-                  <td id="pvRegion">평택·고덕 (삼성 P3/P4)</td>
-                  <th>투입 가능일</th>
-                  <td class="tabular" id="pvAvailDate">2027-01-10</td>
-                </tr>
-                <tr>
-                  <th>자차 출퇴근</th>
-                  <td id="pvCar">자차 보유</td>
-                  <th>숙소 여부</th>
-                  <td id="pvHousing">숙소 불필요 (자택 통근)</td>
-                </tr>
-                <tr>
-                  <th>희망 일당</th>
-                  <td class="tabular" id="pvWage">27만원 (협의)</td>
-                  <th>기초안전</th>
-                  <td id="pvSafety">이수 완료</td>
-                </tr>
-              </table>
-
-              <div class="doc-sec">보유 자격증 및 현장 안전이수</div>
-              <table class="doc-table">
-                <tr>
-                  <th>자격 · 이수</th>
-                  <td colspan="3" style="width:78%;" id="pvCerts">기초안전보건교육 이수증, 삼성 안전이수(G-Pass), 특수용접기능사(TIG/오비탈)</td>
-                </tr>
-              </table>
-
-              <div class="doc-sec">주요 현장 경력</div>
-              <table class="doc-table" style="margin-bottom:0;">
-                <tr>
-                  <td colspan="4" id="pvHistory" style="width:100%;white-space:pre-line;line-height:1.65;"></td>
-                </tr>
-              </table>
-
-              <div style="margin-top:14px;text-align:right;font-size:11.5px;color:#64748b;">
-                위 내용이 사실과 다름없음을 확인합니다. &nbsp;|&nbsp; <span class="tabular" id="pvToday"></span>
-              </div>
+            <div class="consent-note">동의하지 않으셔도 무료 이력서 변환은 100% 이용 가능합니다.</div>
+            <div class="consent-detail" id="accOpt">
+              항목: 직종, 경력 연수, 자격증·기초안전이수증, 희망 단가, 투입 가능 시점, 출퇴근 권역·숙소 필요 여부, 연락처(수락 시 공개) / 제공받는 자: 본 플랫폼 정식 가입 구인 기업·협력사 / 보유기간: 동의일로부터 1년 (채용 확정 시 3개월 검색 자동 비공개)
             </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;">
+            <button type="button" class="btn btn-obsidian" style="grid-column:1/-1;" id="btnDownloadDocx">표준 이력서(.docx) 무료 받기</button>
+            <button type="button" class="btn btn-line" id="btnOpenA4">A4 미리보기 · PDF</button>
+            <button type="button" class="btn btn-blue" id="btnRegisterPool">인재풀 올리기</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== VIEW 2: GONGSOO CALCULATOR & BENCHMARK ==================== -->
-    <section class="view" id="view-calc">
-      <div class="page-head">
-        <div>
-          <h1 class="page-title">이번 달 공수, 세후 실수령액 바로 계산</h1>
-          <p class="page-sub">건설 일용직(일 15만 비과세 · 월 8일 이상 4대보험), 프리랜서 3.3%, 상용직 기준</p>
-        </div>
+    <!-- ==================== VIEW 2: BUILDFORCE DAILY GONGSOO CALENDAR & WALLET ==================== -->
+    <section class="view" id="view-calendar">
+      <div style="margin-bottom:18px;">
+        <h1 class="step-heading" style="font-size:23px;">매일 찍는 내 공수 달력</h1>
+        <p class="step-sub" style="margin-bottom:0;">날짜를 눌러 공수를 찍으면 이번 달 실수령 명세서가 자동으로 쌓여요.</p>
       </div>
 
-      <div class="split">
+      <div class="cal-layout">
+        <!-- Calendar Card -->
         <div class="card">
-          <div class="section-label"><span>공수 및 단가 입력</span></div>
-          <div class="chips" style="margin-bottom:14px;">
-            <button type="button" class="chip blue active" data-preset="270000,22,6.5,200000">특수배관 27만</button>
-            <button type="button" class="chip blue" data-preset="230000,24,4,150000">클린룸 덕트 23만</button>
-            <button type="button" class="chip blue" data-preset="210000,22,2,200000">안전관리 21만</button>
+          <div class="cal-head">
+            <button type="button" class="btn btn-line btn-sm" id="btnPrevMonth">이전 달</button>
+            <div class="cal-month tabular" id="calMonthTitle">2026년 12월</div>
+            <button type="button" class="btn btn-line btn-sm" id="btnNextMonth">다음 달</button>
           </div>
 
-          <div class="form-grid">
-            <div class="field">
-              <label for="cDailyWage">1공수 일당 (원)</label>
-              <input class="input tabular" type="number" id="cDailyWage" step="5000" value="270000" />
-            </div>
-            <div class="field">
-              <label for="cEmpType">정산 형태</label>
-              <select id="cEmpType">
-                <option value="daily" selected>건설 일용직 (일 15만 비과세)</option>
-                <option value="freelance">프리랜서 · 팀도급 (3.3%)</option>
-                <option value="regular">상용직 · 월급제</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="cNormalDays">정상 출근 (1.0공수 일수)</label>
-              <input class="input tabular" type="number" id="cNormalDays" min="0" max="31" step="0.5" value="22" />
-            </div>
-            <div class="field">
-              <label for="cOvertimeGongsoo">잔업 · 야간 추가 공수</label>
-              <input class="input tabular" type="number" id="cOvertimeGongsoo" min="0" max="30" step="0.5" value="6.5" />
-            </div>
-            <div class="field">
-              <label for="cAllowance">식대 · 숙소 수당 (원)</label>
-              <input class="input tabular" type="number" id="cAllowance" step="10000" value="200000" />
-            </div>
-            <div class="field">
-              <label for="cInsuranceOpt">일용직 4대보험</label>
-              <select id="cInsuranceOpt">
-                <option value="full" selected>월 8일 이상 (국민·건강·고용)</option>
-                <option value="empOnly">월 8일 미만 (고용 0.9%만)</option>
-              </select>
+          <div class="cal-weekdays">
+            <span style="color:var(--red);">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span style="color:var(--blue);">토</span>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+
+          <!-- Quick Stamp Bar for Selected Date -->
+          <div class="stamp-bar">
+            <div style="font-size:13.5px;font-weight:800;" id="selectedDateLabel">12월 29일 공수 입력</div>
+            <div class="stamp-btns" id="stampBtns">
+              <button type="button" class="stamp-btn" data-g="0">휴무</button>
+              <button type="button" class="stamp-btn" data-g="0.5">0.5</button>
+              <button type="button" class="stamp-btn" data-g="1">1.0</button>
+              <button type="button" class="stamp-btn" data-g="1.5">1.5</button>
+              <button type="button" class="stamp-btn" data-g="2">2.0</button>
             </div>
           </div>
         </div>
 
+        <!-- Pay Wallet Summary -->
         <div>
-          <div class="pay-hero">
-            <div class="pay-label">예상 세후 실수령액</div>
-            <div class="pay-amount tabular" id="resNetPay">7,109,450원</div>
-            <div class="pay-meta-row tabular">
-              <span>총 공수 <strong id="resTotalGongsoo">28.5공수</strong></span>
-              <span>세전 <strong id="resGross">7,895,000원</strong></span>
-              <span>공제 <strong class="neg" id="resDeduct">-785,550원 (9.9%)</strong></span>
-            </div>
-          </div>
-
           <div class="card">
-            <div class="section-label"><span>공제 상세 내역</span></div>
-            <div id="calcBreakdown"></div>
-          </div>
-        </div>
-      </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span style="font-size:13px;font-weight:700;color:var(--ink-2);">이번 달 예상 실수령</span>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span style="font-size:12px;color:var(--ink-2);">일당</span>
+                <input class="clean-input tabular" id="calWageInput" type="number" value="27" min="10" max="100" style="width:68px;padding:5px 8px;font-size:13.5px;font-weight:700;text-align:right;" />
+                <span style="font-size:12px;font-weight:700;">만</span>
+              </div>
+            </div>
 
-      <div class="card" style="margin-top:16px;">
-        <div class="section-label">
-          <span>평택·용인 반도체 현장 공종별 참고 단가</span>
-          <span style="font-size:12px;color:var(--ink-3);font-weight:500;">현장별 조건 상이</span>
-        </div>
-        <div class="wage-list">
-          <div class="wage-item">
-            <div class="wage-trade">반도체 특수배관 (SUS · 가스)</div>
-            <div class="wage-nums tabular">
-              <span>조공 <strong>16~19만</strong></span>
-              <span>기공 <strong>25~30만</strong></span>
-              <span>반장 <strong>30~36만</strong></span>
+            <div class="pay-big tabular" id="calNetPay">6,580,000원</div>
+            <div style="font-size:13px;color:var(--ink-2);display:flex;gap:14px;flex-wrap:wrap;margin-bottom:14px;" class="tabular">
+              <span>누적 <strong style="color:var(--ink);" id="calTotalG">26.5공수</strong></span>
+              <span>출근 <strong style="color:var(--ink);" id="calWorkDays">20일</strong></span>
+              <span>공제 <strong style="color:var(--red);" id="calDeductPct">9.8%</strong></span>
             </div>
-            <div class="wage-note">TIG·오비탈 용접, 평택 P3/P4 경력, G-Pass 우대</div>
-          </div>
-          <div class="wage-item">
-            <div class="wage-trade">클린룸 덕트 (Duct)</div>
-            <div class="wage-nums tabular">
-              <span>조공 <strong>15~18만</strong></span>
-              <span>기공 <strong>22~26만</strong></span>
-              <span>반장 <strong>27~32만</strong></span>
+
+            <div class="chip-wrap" id="empTypePills" style="margin-bottom:14px;">
+              <button type="button" class="pill-btn active" data-emp="daily" style="padding:6px 11px;font-size:12.5px;">건설 일용직</button>
+              <button type="button" class="pill-btn" data-emp="freelance" style="padding:6px 11px;font-size:12.5px;">프리랜서 3.3%</button>
+              <button type="button" class="pill-btn" data-emp="regular" style="padding:6px 11px;font-size:12.5px;">상용직</button>
             </div>
-            <div class="wage-note">클린룸 공조·배기 경력, 자차 출퇴근 우대</div>
-          </div>
-          <div class="wage-item">
-            <div class="wage-trade">전기 · 계장</div>
-            <div class="wage-nums tabular">
-              <span>조공 <strong>16~18만</strong></span>
-              <span>기공 <strong>23~28만</strong></span>
-              <span>반장 <strong>28~34만</strong></span>
-            </div>
-            <div class="wage-note">트레이·결선·루프테스트, 전기자격 우대</div>
-          </div>
-          <div class="wage-item">
-            <div class="wage-trade">안전관리자 · QA/QC · 공무</div>
-            <div class="wage-nums tabular">
-              <span>초급 <strong>월 360~430만</strong></span>
-              <span>경력 <strong>월 460~620만</strong></span>
-            </div>
-            <div class="wage-note">산업안전기사, ITP/WPS 품질서류, 기성·공무 유경험</div>
+
+            <div id="calLedger"></div>
+
+            <button type="button" class="btn btn-obsidian btn-block btn-sm" style="margin-top:14px;" id="btnCopyStatement">이번 달 공수 명세서 복사</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== VIEW 3: B2B EMPLOYER PORTAL ==================== -->
+    <!-- ==================== VIEW 3: RIGUP COMPLIANCE CREDENTIAL WALLET ==================== -->
+    <section class="view" id="view-wallet">
+      <div class="narrow-stage" style="max-width:560px;">
+        <h1 class="step-heading" style="font-size:23px;">현장 안전서류 지갑</h1>
+        <p class="step-sub">평택·용인 현장 투입 전 필요한 이수증·자격증을 한 번만 체크해 두면 이력서와 협력사 프로필에 바로 반영돼요.</p>
+
+        <div class="card" style="margin-bottom:16px;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;">
+            <span style="font-size:14px;font-weight:700;">즉시 투입 준비도</span>
+            <span class="tabular" style="font-size:18px;font-weight:800;color:var(--green);" id="walletPct">80% (4/5)</span>
+          </div>
+          <div class="wallet-bar-bg">
+            <div class="wallet-bar-fill" id="walletFill" style="width:80%;"></div>
+          </div>
+          <div style="font-size:12.5px;color:var(--ink-2);" id="walletMsg">삼성 평택 P4 협력사 서류 기준 충족 — 원터치 제출 가능</div>
+        </div>
+
+        <div id="walletList"></div>
+
+        <button type="button" class="btn btn-obsidian btn-block" style="margin-top:10px;" id="btnCopyWallet">소장·공무팀 제출용 서류 현황 복사</button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: B2B COMMAND CENTER (Map + Match % + Red X + Sam Bridge) ==================== -->
     <section class="view" id="view-b2b">
-      <div class="page-head">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
         <div>
-          <h1 class="page-title">평택·용인 검증 기술자 인재풀</h1>
-          <p class="page-sub">검색·경력 확인은 무료 · 연락 요청 시에만 주간 패스 50,000원 (언제든 일시정지 가능)</p>
+          <h1 class="step-heading" style="font-size:23px;margin-bottom:4px;">협력사 B2B 인재 커맨드 센터</h1>
+          <p class="step-sub" style="margin:0;">지도에서 현장 권역을 찍고 조건별 매칭률(%)과 미충족 항목을 바로 확인하세요.</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="cred-pill miss" id="b2bPassBadge">무료 검색 모드</span>
+          <button type="button" class="btn btn-obsidian btn-sm" id="btnTogglePass">주간 패스 켜기 (5만/주)</button>
+          <button type="button" class="btn btn-line btn-sm" id="btnPausePass" style="display:none;">일시정지 (대화 유지)</button>
         </div>
       </div>
 
-      <div class="b2b-bar">
-        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-          <span class="pass-pill" id="passStatusPill">무료 검색 모드</span>
-          <span style="font-size:13px;color:var(--ink-2);">채용 확정 시 타 협력사 검색 3개월 자동 비공개</span>
+      <!-- Top Row: Skillit Map View + BlueRecruit Requirement Matcher -->
+      <div class="b2b-top-grid">
+        <!-- Interactive Gyeonggi Semiconductor Belt SVG Map -->
+        <div class="map-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <span style="font-size:13.5px;font-weight:800;">평택·용인 반도체 벨트 인재 분포</span>
+            <button type="button" class="link-muted" id="btnResetMap" style="font-size:12px;">전체 권역 보기</button>
+          </div>
+          <div class="map-svg-wrap">
+            <svg viewBox="0 0 420 230" style="display:block;width:100%;height:auto;" aria-label="평택 용인 반도체 현장 인재 지도">
+              <!-- Subtle Roads -->
+              <path d="M 110 20 Q 130 110 155 215" fill="none" stroke="#dbe2ec" stroke-width="4" />
+              <path d="M 40 95 Q 200 105 385 110" fill="none" stroke="#dbe2ec" stroke-width="3.5" />
+              <path d="M 140 165 Q 240 155 340 195" fill="none" stroke="#e2e8f0" stroke-width="2.5" stroke-dasharray="5 4" />
+              <text x="16" y="218" font-size="10" fill="#94a3b8" font-weight="600">경부·영동·반도체 클러스터 권역 (클릭 시 필터)</text>
+
+              <!-- Pin: 화성·기흥 -->
+              <g class="map-pin" data-map-region="화성">
+                <circle cx="112" cy="72" r="22" fill="#2563eb" fill-opacity="0.12" />
+                <circle cx="112" cy="72" r="13" fill="#141413" id="pin-화성" />
+                <text x="112" y="76" text-anchor="middle" font-size="11" font-weight="800" fill="#fff" id="cnt-화성">2</text>
+                <text x="112" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">화성·기흥</text>
+              </g>
+
+              <!-- Pin: 용인 원삼 SK -->
+              <g class="map-pin" data-map-region="용인">
+                <circle cx="242" cy="96" r="28" fill="#0f9d68" fill-opacity="0.14" />
+                <circle cx="242" cy="96" r="16" fill="#0f9d68" id="pin-용인" />
+                <text x="242" y="101" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" id="cnt-용인">4</text>
+                <text x="242" y="128" text-anchor="middle" font-size="11.5" font-weight="800" fill="#141413">용인 원삼 SK</text>
+              </g>
+
+              <!-- Pin: 이천·청주 -->
+              <g class="map-pin" data-map-region="이천">
+                <circle cx="348" cy="112" r="20" fill="#2563eb" fill-opacity="0.1" />
+                <circle cx="348" cy="112" r="12" fill="#64748b" id="pin-이천" />
+                <text x="348" y="116" text-anchor="middle" font-size="11" font-weight="800" fill="#fff" id="cnt-이천">1</text>
+                <text x="348" y="140" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">이천·청주</text>
+              </g>
+
+              <!-- Pin: 평택 고덕 삼성 P3/P4 -->
+              <g class="map-pin" data-map-region="평택">
+                <circle cx="152" cy="166" r="30" fill="#2563eb" fill-opacity="0.16" />
+                <circle cx="152" cy="166" r="17" fill="#2563eb" id="pin-평택" />
+                <text x="152" y="171" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" id="cnt-평택">4</text>
+                <text x="152" y="198" text-anchor="middle" font-size="11.5" font-weight="800" fill="#141413">평택 고덕 P3·P4</text>
+              </g>
+            </svg>
+          </div>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-primary btn-sm" id="btnTogglePass">주간 연락 패스 켜기 (5만/주)</button>
-          <button type="button" class="btn btn-line btn-sm" id="btnPausePass" style="display:none;">일시정지 (기존 대화 유지)</button>
+
+        <!-- BlueRecruit Requirement Matcher -->
+        <div class="card" style="padding:18px;">
+          <div style="font-size:13.5px;font-weight:800;margin-bottom:12px;">현장 급구 조건 설정 (실시간 매칭률 % 산출)</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:10px;">
+            <div>
+              <span class="field-label" style="margin-bottom:4px;font-size:12px;">찾는 공종</span>
+              <select class="clean-input" id="reqTrade" style="padding:9px 10px;font-size:13.5px;">
+                <option value="">전체 공종</option>
+                <option value="반도체 특수배관" selected>반도체 특수배관</option>
+                <option value="클린룸 덕트">클린룸 덕트</option>
+                <option value="전기·계장">전기·계장</option>
+                <option value="안전관리자">안전관리자</option>
+                <option value="QA/QC">QA/QC</option>
+                <option value="공무·시공관리">공무·시공관리</option>
+              </select>
+            </div>
+            <div>
+              <span class="field-label" style="margin-bottom:4px;font-size:12px;">투입 현장 권역</span>
+              <select class="clean-input" id="reqRegion" style="padding:9px 10px;font-size:13.5px;">
+                <option value="">전체 권역</option>
+                <option value="평택" selected>평택 고덕 (삼성)</option>
+                <option value="용인">용인 원삼 (SK)</option>
+                <option value="화성">화성·기흥</option>
+                <option value="이천">이천·청주</option>
+              </select>
+            </div>
+            <div>
+              <span class="field-label" style="margin-bottom:4px;font-size:12px;">최대 예산 일당</span>
+              <select class="clean-input tabular" id="reqMaxWage" style="padding:9px 10px;font-size:13.5px;">
+                <option value="99">예산 무관</option>
+                <option value="26">26만원 이하</option>
+                <option value="28" selected>28만원 이하</option>
+                <option value="30">30만원 이하</option>
+              </select>
+            </div>
+            <div>
+              <span class="field-label" style="margin-bottom:4px;font-size:12px;">표시 범위</span>
+              <select class="clean-input" id="reqAvailScope" style="padding:9px 10px;font-size:13.5px;">
+                <option value="onlyAvailable" selected>투입 가능만</option>
+                <option value="all">3개월 비공개 포함</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="chip-wrap" id="reqChecks">
+            <label class="pill-btn active" style="padding:6px 11px;font-size:12.5px;"><input type="checkbox" id="reqCar" checked style="display:none;" />자차 필수</label>
+            <label class="pill-btn active" style="padding:6px 11px;font-size:12.5px;"><input type="checkbox" id="reqNoHousing" checked style="display:none;" />숙소 미제공(자택통근)</label>
+            <label class="pill-btn active" style="padding:6px 11px;font-size:12.5px;"><input type="checkbox" id="reqSafety" checked style="display:none;" />기초안전 필수</label>
+          </div>
         </div>
       </div>
 
-      <div class="card">
-        <div class="chips" id="b2bTradeFilter" style="margin-bottom:12px;">
-          <button type="button" class="chip active" data-filter-trade="">전체</button>
-          <button type="button" class="chip" data-filter-trade="반도체 특수배관">반도체 특수배관</button>
-          <button type="button" class="chip" data-filter-trade="클린룸 덕트">클린룸 덕트</button>
-          <button type="button" class="chip" data-filter-trade="전기·계장">전기·계장</button>
-          <button type="button" class="chip" data-filter-trade="안전관리자">안전관리자</button>
-          <button type="button" class="chip" data-filter-trade="QA/QC">QA/QC</button>
-          <button type="button" class="chip" data-filter-trade="공무·시공관리">공무·시공관리</button>
-        </div>
-
-        <div class="form-grid" style="grid-template-columns:repeat(4, 1fr);">
-          <div class="field">
-            <select id="sRegion">
-              <option value="">전체 권역</option>
-              <option value="평택">평택·고덕</option>
-              <option value="용인">용인·처인</option>
-              <option value="이천">이천·청주</option>
-              <option value="화성">화성·기흥</option>
-            </select>
-          </div>
-          <div class="field">
-            <select id="sHousing">
-              <option value="">숙소 조건 무관</option>
-              <option value="숙소 불필요">숙소 불필요</option>
-              <option value="숙소 제공">숙소 제공 필요</option>
-            </select>
-          </div>
-          <div class="field">
-            <select id="sCar">
-              <option value="">자차 여부 무관</option>
-              <option value="자차 보유">자차 보유만</option>
-            </select>
-          </div>
-          <div class="field">
-            <select id="sAvail">
-              <option value="onlyAvailable" selected>투입 가능만 보기</option>
-              <option value="all">전체 (3개월 비공개 포함)</option>
-            </select>
-          </div>
-        </div>
-      </div>
-
-      <div class="talent-grid" id="talentGrid"></div>
+      <!-- Ranked Candidate Cards -->
+      <div class="cand-grid" id="candGrid"></div>
     </section>
   </main>
 
-  <footer class="footer">
-    <strong>주식회사 에이치큐</strong> (대표 전동일 · 사업자등록번호 358-88-02996) · 직업정보제공사업(직업안정법 제23조) 준수<br />
-    구직자 전액 무료 · 직접 알선/성사 수수료 및 건설현장 파견(파견법 제5조 제3항 제1호 금지)을 일절 취급하지 않습니다.
+  <footer class="legal-foot">
+    주식회사 에이치큐 (대표 전동일 · 358-88-02996) · 직업정보제공사업(직업안정법 제23조) 준수 · 구직 기술자 100% 무료 · 직접 알선/건설현장 파견 불가
   </footer>
 
-  <!-- Mobile Bottom Navigation -->
-  <nav class="bottom-nav" aria-label="모바일 하단 메뉴">
+  <!-- Mobile Bottom App Navigation -->
+  <nav class="bottom-nav" aria-label="모바일 하단 탭">
     <div class="bottom-nav-inner">
-      <button type="button" class="bnav-btn active" data-view="resume">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-        이력서
+      <button type="button" class="bnav-btn active" data-view="onboard">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        30초 등록
       </button>
-      <button type="button" class="bnav-btn" data-view="calc">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8.01" y2="11"/><line x1="12" y1="11" x2="12.01" y2="11"/><line x1="16" y1="11" x2="16.01" y2="11"/><line x1="8" y1="15" x2="8.01" y2="15"/><line x1="12" y1="15" x2="12.01" y2="15"/><line x1="16" y1="15" x2="16.01" y2="15"/></svg>
-        공수계산
+      <button type="button" class="bnav-btn" data-view="calendar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        공수 달력
+      </button>
+      <button type="button" class="bnav-btn" data-view="wallet">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        서류 지갑
       </button>
       <button type="button" class="bnav-btn" data-view="b2b">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        인재검색
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        기업 채용
       </button>
     </div>
   </nav>
+
+  <!-- Modal 1: Kakao/Memo Paste -->
+  <div class="modal-backdrop" id="pasteModal">
+    <div class="modal-box" style="max-width:460px;">
+      <div class="modal-head">
+        <strong style="font-size:16px;">카톡·메모 경력 붙여넣기</strong>
+        <button type="button" class="close-btn" data-close="pasteModal">×</button>
+      </div>
+      <textarea class="clean-input" id="rawPaste" rows="4" placeholder="예: 김민수 010-4821-7790 / 반도체 특수배관 기공 9년 / 삼성 평택 P3·P4 / 용접기능사, 기초안전이수증 / 일당 27만 / 평택 자차출퇴근 숙소불필요"></textarea>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;">
+        <button type="button" class="link-muted" id="btnFillSamplePaste">예시 문구 넣기</button>
+        <button type="button" class="btn btn-obsidian btn-sm" id="btnApplyPaste">자동 채우고 다음으로</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: A4 Standard Resume Preview & Print -->
+  <div class="modal-backdrop" id="a4Modal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong style="font-size:16px;">삼성·SK 협력사 제출 표준 이력서</strong>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button type="button" class="btn btn-line btn-sm" onclick="window.print()">PDF 인쇄</button>
+          <button type="button" class="close-btn" data-close="a4Modal">×</button>
+        </div>
+      </div>
+      <div id="a4Sheet" style="border:1px solid var(--line-strong);border-radius:8px;padding:20px;background:#fff;">
+        <h2 style="text-align:center;font-size:18px;font-weight:800;margin:0 0 4px;">현장 기술자 표준 이력서</h2>
+        <div style="text-align:center;font-size:11.5px;color:#64748b;margin-bottom:14px;">평택·용인 반도체·플랜트 협력사 제출 양식 · 공수PRO</div>
+        <table class="doc-table">
+          <tr><th>성명</th><td id="pvName"></td><th>연락처</th><td class="tabular" id="pvPhone"></td></tr>
+          <tr><th>전문 공종</th><td id="pvTrade"></td><th>등급 · 경력</th><td id="pvGradeYears"></td></tr>
+          <tr><th>희망 권역</th><td id="pvRegion"></td><th>희망 일당</th><td class="tabular" id="pvWage"></td></tr>
+          <tr><th>자차 출퇴근</th><td id="pvCar"></td><th>숙소 여부</th><td id="pvHousing"></td></tr>
+        </table>
+        <div class="doc-sec">등록된 안전이수증 및 자격증</div>
+        <table class="doc-table"><tr><td colspan="4" id="pvCerts" style="width:100%;"></td></tr></table>
+        <div class="doc-sec">주요 현장 경력</div>
+        <table class="doc-table" style="margin-bottom:0;"><tr><td colspan="4" id="pvHistory" style="width:100%;white-space:pre-line;line-height:1.6;"></td></tr></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Skillit 'Sam' Contact Bridge Sheet -->
+  <div class="modal-backdrop" id="samModal">
+    <div class="modal-box" style="max-width:460px;">
+      <div class="modal-head">
+        <strong style="font-size:16px;" id="samTitle">후보자 연락 브리징</strong>
+        <button type="button" class="close-btn" data-close="samModal">×</button>
+      </div>
+      <div style="font-size:13px;color:var(--ink-2);margin-bottom:10px;" id="samSub">
+        후보자가 제안을 수락하면 연락처가 양측에 공개됩니다. (소개 수수료 0원)
+      </div>
+      <textarea class="clean-input" id="samMessage" rows="4"></textarea>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
+        <button type="button" class="btn btn-line btn-sm" data-close="samModal">취소</button>
+        <button type="button" class="btn btn-obsidian btn-sm" id="btnSendSam">제안 알림 보내기</button>
+      </div>
+    </div>
+  </div>
 
   <div class="toast" id="toast"></div>
 
   <script src="./config.js"></script>
   <script>
-    // ==================== STATE & SEED ====================
-    const STORAGE_KEY = 'gongsu_pro_pool_v2';
+    // ==================== CORE STATE ====================
+    const POOL_KEY = 'gongsu_v3_pool';
+    const CAL_KEY = 'gongsu_v3_cal';
+    const WALLET_KEY = 'gongsu_v3_wallet';
+
+    const DEFAULT_WALLET = [
+      { id: 'c_safety', title: '건설업 기초안전보건교육 이수증', sub: '전 현장 필수 · 이수번호 등록됨', verified: true, required: true },
+      { id: 'c_samsung', title: '삼성 평택·기흥 안전이수 (G-Pass)', sub: '유효기간 2027-05-20 (D-142)', verified: true, required: false },
+      { id: 'c_sk', title: 'SK하이닉스·에코플랜트 안전이수', sub: '용인 원삼·이천 현장 투입 시 필요', verified: false, required: false },
+      { id: 'c_cert', title: '특수용접기능사 (TIG/오비탈) · 국가자격', sub: '배관·덕트·안전·전기 전문 자격', verified: true, required: false },
+      { id: 'c_med', title: '현장 지정 건강검진 결과서', sub: '최근 6개월 이내 검진 완료', verified: true, required: false }
+    ];
+
     const DEFAULT_TALENTS = [
       {
         id: 't1', name: '박정훈', phone: '010-9102-3341', trade: '반도체 특수배관', grade: '기공', years: 11, wage: 28,
         region: '평택·고덕 (삼성 P3/P4)', availDate: '2027-01-05', housing: '숙소 불필요 (자택 통근)', car: '자차 보유',
-        certs: ['기초안전보건교육 이수증', '삼성 안전이수(G-Pass)', '특수용접기능사(TIG/오비탈)'],
+        certs: ['건설업 기초안전보건교육 이수증', '삼성 평택·기흥 안전이수 (G-Pass)', '특수용접기능사 (TIG/오비탈)'],
         history: '삼성 평택 P3/P4 클린룸 SUS 특수 가스배관 오비탈 용접 6년, 화성 17라인 5년',
         available: true, suppressedUntil: null, contacted: false
       },
       {
         id: 't2', name: '이서연', phone: '010-5518-2910', trade: '안전관리자', grade: '현장 관리자', years: 7, wage: 25,
         region: '용인·처인 (SK 클러스터)', availDate: '2027-01-15', housing: '숙소 불필요 (자택 통근)', car: '자차 보유',
-        certs: ['기초안전보건교육 이수증', 'SK 안전이수', '산업안전기사/산업기사'],
+        certs: ['건설업 기초안전보건교육 이수증', 'SK하이닉스·에코플랜트 안전이수', '산업안전기사'],
         history: 'SK에코플랜트 이천 M16·용인 1차 협력사 안전 선임 7년, TBM·위험성평가 총괄',
         available: true, suppressedUntil: null, contacted: false
       },
       {
-        id: 't3', name: '최도현', phone: '010-7740-1129', trade: '클린룸 덕트', grade: '반장/팀장', years: 13, wage: 30,
-        region: '평택·용인 모두 가능', availDate: '2027-01-08', housing: '숙소비 지원 시 자체 해결', car: '자차 보유',
-        certs: ['기초안전보건교육 이수증', '삼성 안전이수(G-Pass)'],
-        history: '삼성물산 평택 P4·기흥 FAB 클린룸 공조·배기 덕트 반장 (5인 팀 리딩)',
+        id: 't3', name: '최도현', phone: '010-7740-1129', trade: '반도체 특수배관', grade: '반장/팀장', years: 13, wage: 30,
+        region: '평택·용인 모두 가능', availDate: '2027-01-08', housing: '숙소 제공 필요', car: '자차 보유',
+        certs: ['건설업 기초안전보건교육 이수증', '삼성 평택·기흥 안전이수 (G-Pass)'],
+        history: '삼성물산 평택 P4·용인 클린룸 배관 반장 (5인 팀 리딩 경험)',
         available: true, suppressedUntil: null, contacted: false
       },
       {
         id: 't4', name: '정우성', phone: '010-3321-8894', trade: 'QA/QC', grade: '현장 관리자', years: 8, wage: 26,
         region: '평택·고덕 (삼성 P3/P4)', availDate: '2027-01-20', housing: '숙소 불필요 (자택 통근)', car: '자차 보유',
-        certs: ['기초안전보건교육 이수증', '삼성 안전이수(G-Pass)', 'QA·QC/비파괴 자격'],
+        certs: ['건설업 기초안전보건교육 이수증', '삼성 평택·기흥 안전이수 (G-Pass)', 'QA/QC 비파괴'],
         history: '삼성E&A·평택 반도체 유틸리티 배관 QA/QC (ITP·WPS·RT/PT 검측 및 준공서류)',
         available: true, suppressedUntil: null, contacted: false
       },
       {
         id: 't5', name: '한지호', phone: '010-6289-4021', trade: '전기·계장', grade: '기공', years: 6, wage: 25,
-        region: '용인·처인 (SK 클러스터)', availDate: '2027-01-12', housing: '숙소 제공 필요', car: '자차 보유',
-        certs: ['기초안전보건교육 이수증', 'SK 안전이수', '전기기사/기능사'],
+        region: '용인·처인 (SK 클러스터)', availDate: '2027-01-12', housing: '숙소 제공 필요', car: '자차 없음',
+        certs: ['건설업 기초안전보건교육 이수증', 'SK하이닉스·에코플랜트 안전이수', '전기기사'],
         history: 'SK 청주 M15X·이천 FAB 케이블 트레이 및 계장 결선·루프테스트',
         available: true, suppressedUntil: null, contacted: false
       },
       {
-        id: 't6', name: '강태영', phone: '010-2093-5517', trade: '공무·시공관리', grade: '현장 소장', years: 14, wage: 32,
+        id: 't6', name: '강태영', phone: '010-2093-5517', trade: '공무·시공관리', grade: '현장 관리자', years: 14, wage: 32,
         region: '평택·용인 모두 가능', availDate: '2027-02-01', housing: '숙소 불필요 (자택 통근)', car: '자차 보유',
-        certs: ['기초안전보건교육 이수증', '삼성 안전이수(G-Pass)', '배관기능사/산업기사'],
+        certs: ['건설업 기초안전보건교육 이수증', '삼성 평택·기흥 안전이수 (G-Pass)', '배관기능사'],
         history: '삼성물산·SK에코플랜트 1차 협력사 기계설비 공무 (기성·설계변경·도면검토)',
         available: true, suppressedUntil: null, contacted: false
       }
     ];
 
+    // Onboarding Profile State
+    const profile = {
+      name: '김민수',
+      phone: '010-4821-7790',
+      trade: '반도체 특수배관',
+      grade: '기공',
+      years: 9,
+      wage: 27,
+      region: '평택·고덕 (삼성 P3/P4)',
+      housing: '숙소 불필요 (자택 통근)',
+      car: '자차 보유',
+      availDate: '2027-01-10',
+      history: '- 삼성전자 평택 P4 Ph1 (2025.03~2026.12) / 클린룸 특수 가스배관 오비탈 용접\n- 삼성전자 평택 P3 (2023.01~2025.02) / 케미컬·초순수(UPW) 배관 기공',
+      available: true
+    };
+
+    let wallet = [];
     let talentPool = [];
     let passMode = 'free';
-    let backendType = 'local'; // 'supabase' | 'api' | 'local'
-    let apiBaseUrl = '';
-    let sbUrl = '';
-    let sbKey = '';
-    let selectedB2bTrade = '';
+    let backendType = 'local';
+    let apiBaseUrl = '', sbUrl = '', sbKey = '';
+    let samTargetId = null;
 
-    function readCloudConfig() {
-      const cfg = window.GONGSU_CONFIG || {};
-      sbUrl = String(cfg.SUPABASE_URL || '').trim().replace(/\/$/, '');
-      sbKey = String(cfg.SUPABASE_ANON_KEY || '').trim();
-      apiBaseUrl = String(cfg.RENDER_API_URL || '').trim().replace(/\/$/, '');
-    }
-
-    function sbHeaders() {
-      return {
-        apikey: sbKey,
-        Authorization: `Bearer ${sbKey}`,
-        'Content-Type': 'application/json'
-      };
-    }
-
-    function mapSupabaseRow(r) {
-      return {
-        id: r.id,
-        name: r.masked_name || '비공개',
-        phone: '010-****-****',
-        trade: r.trade,
-        grade: r.grade,
-        years: r.years || 0,
-        wage: r.wage_manwon || 0,
-        region: r.region,
-        availDate: r.avail_date || '협의',
-        housing: r.housing,
-        car: r.car,
-        certs: Array.isArray(r.certs) ? r.certs : [],
-        history: r.history || '',
-        available: r.available !== false,
-        suppressedUntil: r.suppressed_until ? String(r.suppressed_until).slice(0, 10) : null,
-        contacted: false,
-        contactRevealed: false
-      };
-    }
+    // Calendar State (Buildforce style)
+    let calYear = 2026, calMonth = 12, selectedDay = 29, empType = 'daily';
+    let calData = {};
 
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(window.__t);
-      window.__t = setTimeout(() => el.classList.remove('show'), 3000);
+      window.__t = setTimeout(() => el.classList.remove('show'), 2800);
     }
     function maskName(n) { return (!n || n.length < 2) ? (n || '') : n[0] + '*' + (n.length > 2 ? n.slice(2) : ''); }
     function maskPhone(p) { return String(p || '').replace(/(\d{3})-?(\d{3,4})-?(\d{4})/, '$1-****-$3'); }
+    function won(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
 
     // ==================== NAVIGATION ====================
-    function switchView(viewName) {
-      document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + viewName));
-      document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === viewName));
-      document.getElementById('modeWorker').classList.toggle('active', viewName !== 'b2b');
-      document.getElementById('modeEmployer').classList.toggle('active', viewName === 'b2b');
-      if (viewName === 'b2b') renderTalentGrid();
+    function switchView(name) {
+      document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + name));
+      document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === name));
+      const modeBtn = document.getElementById('btnQuickMode');
+      if (name === 'b2b') {
+        modeBtn.textContent = '기술자용';
+        modeBtn.classList.add('b2b-on');
+        renderB2B();
+      } else {
+        modeBtn.textContent = '기업용';
+        modeBtn.classList.remove('b2b-on');
+      }
+      if (name === 'calendar') renderCalendar();
+      if (name === 'wallet') renderWallet();
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
-    document.querySelectorAll('[data-view]').forEach(btn => btn.addEventListener('click', () => switchView(btn.dataset.view)));
-    document.getElementById('modeWorker').addEventListener('click', () => switchView('resume'));
-    document.getElementById('modeEmployer').addEventListener('click', () => switchView('b2b'));
-
-    // Consent detail accordion
-    document.querySelectorAll('[data-toggle-detail]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const target = document.getElementById(btn.dataset.toggleDetail);
-        const open = target.classList.toggle('open');
-        btn.textContent = open ? '접기' : '내용 보기';
-      });
+    document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => switchView(b.dataset.view)));
+    document.getElementById('btnQuickMode').addEventListener('click', () => {
+      const isB2b = document.getElementById('view-b2b').classList.contains('active');
+      switchView(isB2b ? 'onboard' : 'b2b');
     });
 
-    // ==================== API / SUPABASE 24H DB LAYER ====================
-    async function loadPool() {
-      readCloudConfig();
+    // Modals close
+    document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => {
+      document.getElementById(b.dataset.close).classList.remove('open');
+    }));
+    document.querySelectorAll('.modal-backdrop').forEach(m => m.addEventListener('click', e => {
+      if (e.target === m) m.classList.remove('open');
+    }));
 
-      // 1) Direct 24h Supabase Cloud DB (works on GitHub Pages with PC OFF!)
-      if (sbUrl && sbKey) {
-        try {
-          const res = await fetch(`${sbUrl}/rest/v1/public_talents_masked?select=*&order=created_at.desc`, {
-            headers: sbHeaders()
-          });
-          if (res.ok) {
-            const rows = await res.json();
-            backendType = 'supabase';
-            talentPool = rows.length ? rows.map(mapSupabaseRow) : JSON.parse(JSON.stringify(DEFAULT_TALENTS));
-            document.getElementById('dbDot').classList.add('live');
-            document.getElementById('dbBadgeText').textContent = 'Supabase 24h 실DB';
-            updatePoolCount();
-            updatePassUI();
-            return;
-          }
-        } catch {}
-      }
+    // ==================== 3-STEP ONBOARDING ====================
+    function goStep(n) {
+      [1, 2, 3].forEach(i => {
+        document.getElementById('step-' + i).style.display = (i === n) ? 'block' : 'none';
+        document.getElementById('seg' + i).classList.toggle('done', i <= n);
+      });
+      if (n === 3) syncPassCard();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
 
-      // 2) Render Cloud API or Local Node Server (/api/talents)
-      if (apiBaseUrl || location.protocol.startsWith('http')) {
-        try {
-          const res = await fetch(`${apiBaseUrl}/api/talents`);
-          if (res.ok) {
-            const data = await res.json();
-            backendType = 'api';
-            passMode = data.passMode || 'free';
-            talentPool = data.talents || [];
-            document.getElementById('dbDot').classList.add('live');
-            document.getElementById('dbBadgeText').textContent = data.dbMode === 'supabase+local' ? '실DB 연동 (Supabase)' : '실DB 연동 중';
-            updatePoolCount();
-            updatePassUI();
-            return;
-          }
-        } catch {}
-      }
+    document.getElementById('btnStep1Next').addEventListener('click', () => goStep(2));
+    document.getElementById('btnBackTo1').addEventListener('click', () => goStep(1));
+    document.getElementById('btnStep2Next').addEventListener('click', () => {
+      profile.name = document.getElementById('fName').value.trim() || '미입력';
+      profile.phone = document.getElementById('fPhone').value.trim() || '010-0000-0000';
+      goStep(3);
+    });
+    document.getElementById('btnBackTo2').addEventListener('click', () => goStep(2));
 
-      // 3) Instant Offline / Static Fallback
-      backendType = 'local';
-      document.getElementById('dbBadgeText').textContent = '웹 즉시 실행 모드';
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        talentPool = saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(DEFAULT_TALENTS));
-      } catch {
-        talentPool = JSON.parse(JSON.stringify(DEFAULT_TALENTS));
-      }
-      updatePoolCount();
-      updatePassUI();
+    document.querySelectorAll('#tradePills .pill-btn').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#tradePills .pill-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      profile.trade = b.dataset.trade;
+    }));
+    document.querySelectorAll('#gradePills .pill-btn').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#gradePills .pill-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      profile.grade = b.dataset.grade;
+    }));
+    document.getElementById('btnYearMinus').addEventListener('click', () => {
+      profile.years = Math.max(0, profile.years - 1);
+      document.getElementById('lblYears').textContent = profile.years;
+    });
+    document.getElementById('btnYearPlus').addEventListener('click', () => {
+      profile.years = Math.min(45, profile.years + 1);
+      document.getElementById('lblYears').textContent = profile.years;
+    });
+
+    document.querySelectorAll('#regionPills .pill-btn').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#regionPills .pill-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      profile.region = b.dataset.region;
+    }));
+    document.querySelectorAll('[data-housing]').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('[data-housing]').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      profile.housing = b.dataset.housing;
+    }));
+    document.querySelectorAll('[data-car]').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('[data-car]').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      profile.car = b.dataset.car;
+    }));
+    document.getElementById('btnWageMinus').addEventListener('click', () => {
+      profile.wage = Math.max(12, profile.wage - 1);
+      document.getElementById('lblWage').textContent = profile.wage;
+      document.getElementById('calWageInput').value = profile.wage;
+    });
+    document.getElementById('btnWagePlus').addEventListener('click', () => {
+      profile.wage = Math.min(80, profile.wage + 1);
+      document.getElementById('lblWage').textContent = profile.wage;
+      document.getElementById('calWageInput').value = profile.wage;
+    });
+    document.getElementById('fAvailableSwitch').addEventListener('change', e => {
+      profile.available = e.target.checked;
+      syncPassCard();
+    });
+    document.querySelectorAll('[data-acc]').forEach(b => b.addEventListener('click', () => {
+      document.getElementById(b.dataset.acc).classList.toggle('open');
+    }));
+
+    function getVerifiedCertTitles() {
+      return wallet.filter(w => w.verified).map(w => w.title);
     }
-    function savePool() {
-      if (backendType === 'local') {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(talentPool)); } catch {}
-      }
+
+    function syncPassCard() {
+      profile.name = document.getElementById('fName').value.trim() || profile.name;
+      profile.phone = document.getElementById('fPhone').value.trim() || profile.phone;
+      document.getElementById('passName').textContent = profile.name;
+      document.getElementById('passRole').textContent = `${profile.trade} · ${profile.grade} (${profile.years}년)`;
+      document.getElementById('passRegion').textContent = profile.region.split('(')[0].trim();
+      document.getElementById('passWage').textContent = `${profile.wage}만원`;
+      const vCnt = wallet.filter(w => w.verified).length;
+      document.getElementById('passCertCnt').textContent = `${vCnt} / ${wallet.length} 등록`;
+      const chip = document.getElementById('passLiveChip');
+      chip.className = 'pass-live' + (profile.available ? '' : ' off');
+      chip.textContent = profile.available ? '● 투입 가능' : '○ 대기 중';
+      syncA4Sheet();
     }
-    function updatePoolCount() {
-      const visible = talentPool.filter(t => !t.suppressedUntil && t.available).length;
-      document.getElementById('navPoolCount').textContent = visible;
+
+    function syncA4Sheet() {
+      document.getElementById('pvName').textContent = profile.name;
+      document.getElementById('pvPhone').textContent = profile.phone;
+      document.getElementById('pvTrade').textContent = profile.trade;
+      document.getElementById('pvGradeYears').textContent = `${profile.grade} / ${profile.years}년`;
+      document.getElementById('pvRegion').textContent = profile.region;
+      document.getElementById('pvWage').textContent = `${profile.wage}만원 (협의)`;
+      document.getElementById('pvCar').textContent = profile.car;
+      document.getElementById('pvHousing').textContent = profile.housing;
+      document.getElementById('pvCerts').textContent = getVerifiedCertTitles().join(', ') || '미등록';
+      document.getElementById('pvHistory').textContent = profile.history;
     }
+
+    document.getElementById('btnOpenA4').addEventListener('click', () => {
+      syncA4Sheet();
+      document.getElementById('a4Modal').classList.add('open');
+    });
 
     // ==================== ZERO-DEP .XLSX / .DOCX / .XLS / .TXT PARSER ====================
     async function inflateRaw(u8) {
@@ -1495,8 +1555,7 @@
       return new Uint8Array(await new Response(stream).arrayBuffer());
     }
     async function readZipEntries(arrayBuffer) {
-      const view = new DataView(arrayBuffer);
-      const u8 = new Uint8Array(arrayBuffer);
+      const view = new DataView(arrayBuffer), u8 = new Uint8Array(arrayBuffer);
       let eocd = -1;
       for (let i = u8.length - 22; i >= Math.max(0, u8.length - 65557); i--) {
         if (view.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
@@ -1504,8 +1563,7 @@
       if (eocd < 0) throw new Error('ZIP 형식이 아닙니다.');
       const total = view.getUint16(eocd + 10, true);
       let cd = view.getUint32(eocd + 16, true);
-      const entries = {};
-      const dec = new TextDecoder('utf-8');
+      const entries = {}, dec = new TextDecoder('utf-8');
       for (let n = 0; n < total; n++) {
         if (view.getUint32(cd, true) !== 0x02014b50) break;
         const method = view.getUint16(cd + 10, true);
@@ -1532,7 +1590,6 @@
       const buf = await file.arrayBuffer();
       const head = new Uint8Array(buf.slice(0, 4));
       const isZip = head[0] === 0x50 && head[1] === 0x4b;
-
       if (ext === 'docx' && isZip) {
         const entries = await readZipEntries(buf);
         const doc = new DOMParser().parseFromString(entries['word/document.xml'] || '', 'application/xml');
@@ -1560,9 +1617,7 @@
           Array.from(wDoc.getElementsByTagNameNS('*', 'row')).forEach(row => {
             const vals = [];
             Array.from(row.getElementsByTagNameNS('*', 'c')).forEach(c => {
-              const t = c.getAttribute('t');
-              const vEl = c.getElementsByTagNameNS('*', 'v')[0];
-              const isEl = c.getElementsByTagNameNS('*', 'is')[0];
+              const t = c.getAttribute('t'), vEl = c.getElementsByTagNameNS('*', 'v')[0], isEl = c.getElementsByTagNameNS('*', 'is')[0];
               let val = '';
               if (t === 's' && vEl) val = shared[Number(vEl.textContent)] || '';
               else if (t === 'inlineStr' && isEl) val = isEl.textContent || '';
@@ -1574,361 +1629,436 @@
         }
         return rows.join('\n');
       }
-      // Legacy binary .xls UTF-16LE fallback
       const utf16 = new TextDecoder('utf-16le', { fatal: false }).decode(buf);
-      return (utf16.match(/[가-힣0-9A-Za-z\-\.\s\/:,]{4,}/g) || [])
-        .map(s => s.trim()).filter(s => /[가-힣]|010/.test(s)).slice(0, 60).join('\n');
+      return (utf16.match(/[가-힣0-9A-Za-z\-\.\s\/:,]{4,}/g) || []).map(s => s.trim()).filter(s => /[가-힣]|010/.test(s)).slice(0, 60).join('\n');
     }
 
-    async function handleResumeFile(file) {
+    function applyParsedText(txt, jumpStep3 = true) {
+      const phone = txt.match(/01[016789][-\s]?\d{3,4}[-\s]?\d{4}/);
+      if (phone) { profile.phone = phone[0].replace(/\s+/g, '-'); document.getElementById('fPhone').value = profile.phone; }
+      const name = txt.match(/(?:성명|이름)\s*[:\/]?\s*([가-힣]{2,4})/) || txt.match(/^([가-힣]{2,4})/);
+      if (name) { profile.name = name[1]; document.getElementById('fName').value = profile.name; }
+      const yrs = txt.match(/(\d{1,2})\s*년/);
+      if (yrs) { profile.years = Number(yrs[1]); document.getElementById('lblYears').textContent = profile.years; }
+      const wg = txt.match(/(?:일당|단가)?\s*(\d{2})\s*만/);
+      if (wg) { profile.wage = Number(wg[1]); document.getElementById('lblWage').textContent = profile.wage; }
+
+      if (/QA|QC|품질관리|품질/i.test(txt)) profile.trade = 'QA/QC';
+      else if (/공무|시공관리/.test(txt)) profile.trade = '공무·시공관리';
+      else if (/안전관리|안전선임|산업안전기사|HSE/i.test(txt)) profile.trade = '안전관리자';
+      else if (/덕트|닥트/.test(txt)) profile.trade = '클린룸 덕트';
+      else if (/전기|계장/.test(txt)) profile.trade = '전기·계장';
+      else if (/배관|용접/.test(txt)) profile.trade = '반도체 특수배관';
+      document.querySelectorAll('#tradePills .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.trade === profile.trade));
+
+      if (/반장|팀장/.test(txt)) profile.grade = '반장/팀장';
+      else if (/기공/.test(txt)) profile.grade = '기공';
+      else if (/조공/.test(txt)) profile.grade = '조공';
+      else if (/관리자|과장|대리|소장/.test(txt)) profile.grade = '현장 관리자';
+      document.querySelectorAll('#gradePills .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.grade === profile.grade));
+
+      if (/평택/.test(txt) && /용인/.test(txt)) profile.region = '평택·용인 모두 가능';
+      else if (/용인/.test(txt)) profile.region = '용인·처인 (SK 클러스터)';
+      else if (/평택|고덕/.test(txt)) profile.region = '평택·고덕 (삼성 P3/P4)';
+      document.querySelectorAll('#regionPills .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.region === profile.region));
+
+      if (/숙소\s*불필요|자택/.test(txt)) profile.housing = '숙소 불필요 (자택 통근)';
+      else if (/숙소\s*필요|숙소\s*필수/.test(txt)) profile.housing = '숙소 제공 필요';
+      document.querySelectorAll('[data-housing]').forEach(b => b.classList.toggle('active', b.dataset.housing === profile.housing));
+
+      if (/자차/.test(txt)) profile.car = '자차 보유';
+      document.querySelectorAll('[data-car]').forEach(b => b.classList.toggle('active', b.dataset.car === profile.car));
+
+      profile.history = txt;
+      syncPassCard();
+      if (jumpStep3) goStep(3);
+    }
+
+    document.getElementById('resumeFileInput').addEventListener('change', async e => {
+      const file = e.target.files && e.target.files[0];
       if (!file) return;
-      document.getElementById('uploadTitle').textContent = `${file.name} 분석 중...`;
       try {
         const txt = await extractTextFromFile(file);
-        if (!txt || !txt.trim()) {
-          document.getElementById('uploadTitle').textContent = '파일에서 텍스트를 찾지 못했습니다';
-          return showToast('읽을 수 있는 이력서 내용을 찾지 못했습니다.');
-        }
-        document.getElementById('rawPaste').value = txt;
-        applyParsedText(txt);
-        document.getElementById('uploadTitle').textContent = `${file.name} 불러오기 완료`;
-        document.getElementById('uploadDesc').textContent = `${txt.length}자 추출 · 아래 입력칸과 미리보기에 자동 반영됐습니다.`;
-      } catch (e) {
-        document.getElementById('uploadTitle').textContent = '파일 읽기 오류';
-        showToast('파일 파싱 오류: ' + e.message);
+        if (!txt || !txt.trim()) return showToast('파일에서 텍스트를 찾지 못했습니다.');
+        document.getElementById('uploadCardTitle').textContent = `${file.name} 파싱 완료`;
+        document.getElementById('uploadCardDesc').textContent = `${txt.length}자 추출 · Step 3 확인 화면으로 이동했습니다.`;
+        applyParsedText(txt, true);
+        showToast(`${file.name} 불러오기 완료`);
+      } catch (err) {
+        showToast('파일 파싱 오류: ' + err.message);
       }
-    }
-
-    document.getElementById('resumeFileInput').addEventListener('change', e => {
-      if (e.target.files && e.target.files[0]) handleResumeFile(e.target.files[0]);
-    });
-    const dz = document.getElementById('dropZone');
-    dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag'); });
-    dz.addEventListener('dragleave', () => dz.classList.remove('drag'));
-    dz.addEventListener('drop', e => {
-      e.preventDefault(); dz.classList.remove('drag');
-      if (e.dataTransfer.files && e.dataTransfer.files[0]) handleResumeFile(e.dataTransfer.files[0]);
     });
 
-    document.getElementById('btnTogglePaste').addEventListener('click', () => {
-      document.getElementById('pasteDrawer').classList.toggle('open');
+    document.getElementById('btnOpenPasteModal').addEventListener('click', () => document.getElementById('pasteModal').classList.add('open'));
+    document.getElementById('btnFillSamplePaste').addEventListener('click', () => {
+      document.getElementById('rawPaste').value = '오현우 010-8123-9904 / 안전관리자 과장 8년 / SK에코플랜트 용인·이천 반도체 현장 안전선임, 산업안전기사, 기초안전이수증 / 일당 26만 / 용인 자차출퇴근 숙소불필요 / 2027-01-12 투입가능';
     });
-    document.getElementById('btnQuickExample').addEventListener('click', () => {
-      const sample = '오현우 010-8123-9904 / 안전관리자 과장 8년 / SK에코플랜트 용인·이천 반도체 현장 안전선임, 산업안전기사, 기초안전이수증 / 일당 26만 / 용인 자차출퇴근 숙소불필요 / 2027-01-12 투입가능';
-      document.getElementById('rawPaste').value = sample;
-      document.getElementById('pasteDrawer').classList.add('open');
-      applyParsedText(sample);
-    });
-    document.getElementById('btnAutoParse').addEventListener('click', () => {
+    document.getElementById('btnApplyPaste').addEventListener('click', () => {
       const txt = document.getElementById('rawPaste').value.trim();
       if (!txt) return showToast('텍스트를 먼저 입력해 주세요.');
-      applyParsedText(txt);
+      document.getElementById('pasteModal').classList.remove('open');
+      applyParsedText(txt, true);
+      showToast('경력 내용을 패스에 반영했습니다.');
     });
 
-    function setTrade(val) {
-      document.getElementById('fTrade').value = val;
-      document.querySelectorAll('#tradeChips .chip').forEach(c => c.classList.toggle('active', c.dataset.trade === val));
-    }
-    document.querySelectorAll('#tradeChips .chip').forEach(chip => {
-      chip.addEventListener('click', () => { setTrade(chip.dataset.trade); updatePreview(); });
-    });
-
-    function applyParsedText(txt) {
-      const phoneMatch = txt.match(/01[016789][-\s]?\d{3,4}[-\s]?\d{4}/);
-      if (phoneMatch) document.getElementById('fPhone').value = phoneMatch[0].replace(/\s+/g, '-');
-      const nameMatch = txt.match(/(?:성명|이름)\s*[:\/]?\s*([가-힣]{2,4})/) || txt.match(/^([가-힣]{2,4})/);
-      if (nameMatch) document.getElementById('fName').value = nameMatch[1];
-      const yearMatch = txt.match(/(\d{1,2})\s*년/);
-      if (yearMatch) document.getElementById('fYears').value = yearMatch[1];
-      const wageMatch = txt.match(/(?:일당|단가)?\s*(\d{2})\s*만/);
-      if (wageMatch) document.getElementById('fWage').value = wageMatch[1];
-      const dateMatch = txt.match(/(20\d{2}[-./]\d{1,2}[-./]\d{1,2})/);
-      if (dateMatch) document.getElementById('fAvailDate').value = dateMatch[1].replace(/[./]/g, '-');
-
-      if (/QA|QC|품질관리|품질/i.test(txt)) setTrade('QA/QC');
-      else if (/공무|시공관리/.test(txt)) setTrade('공무·시공관리');
-      else if (/안전관리|안전선임|산업안전기사|HSE/i.test(txt)) setTrade('안전관리자');
-      else if (/덕트|닥트/.test(txt)) setTrade('클린룸 덕트');
-      else if (/전기|계장/.test(txt)) setTrade('전기·계장');
-      else if (/배관|용접/.test(txt)) setTrade('반도체 특수배관');
-
-      if (/반장|팀장/.test(txt)) document.getElementById('fGrade').value = '반장/팀장';
-      else if (/기공/.test(txt)) document.getElementById('fGrade').value = '기공';
-      else if (/조공/.test(txt)) document.getElementById('fGrade').value = '조공';
-      else if (/소장/.test(txt)) document.getElementById('fGrade').value = '현장 소장';
-      else if (/관리자|과장|대리/.test(txt)) document.getElementById('fGrade').value = '현장 관리자';
-
-      if (/평택/.test(txt) && /용인/.test(txt)) document.getElementById('fRegion').value = '평택·용인 모두 가능';
-      else if (/용인/.test(txt)) document.getElementById('fRegion').value = '용인·처인 (SK 클러스터)';
-      else if (/평택|고덕/.test(txt)) document.getElementById('fRegion').value = '평택·고덕 (삼성 P3/P4)';
-
-      if (/숙소\s*불필요|자택/.test(txt)) document.getElementById('fHousing').value = '숙소 불필요 (자택 통근)';
-      else if (/숙소\s*필요|숙소\s*필수/.test(txt)) document.getElementById('fHousing').value = '숙소 제공 필요';
-      if (/자차/.test(txt)) document.getElementById('fCar').value = '자차 보유';
-
-      const certRules = [
-        ['기초안전', /기초안전|이수증/],
-        ['삼성 안전', /삼성|평택|기흥|G-Pass/i],
-        ['SK 안전', /SK|에코플랜트|이천|용인/i],
-        ['특수용접', /용접|TIG|오비탈/i],
-        ['배관기능사', /배관기능사|배관산업기사/],
-        ['산업안전기사', /산업안전기사|안전기사/],
-        ['전기기사', /전기기사|전기기능사/],
-        ['QA·QC', /QA|QC|비파괴/i]
-      ];
-      document.querySelectorAll('#certChips .chip').forEach(chip => {
-        const cb = chip.querySelector('input');
-        const rule = certRules.find(r => cb.value.includes(r[0]));
-        if (rule) {
-          cb.checked = rule[1].test(txt);
-          chip.classList.toggle('active', cb.checked);
-        }
-      });
-
-      document.getElementById('fHistory').value = txt;
-      updatePreview();
-      showToast('경력 내용을 입력칸에 자동 반영했습니다.');
-    }
-
-    // ==================== RESUME FORM & PREVIEW ====================
-    function getFormData() {
-      return {
-        name: document.getElementById('fName').value.trim() || '미입력',
-        phone: document.getElementById('fPhone').value.trim() || '미입력',
-        trade: document.getElementById('fTrade').value,
-        grade: document.getElementById('fGrade').value,
-        years: Number(document.getElementById('fYears').value) || 0,
-        wage: Number(document.getElementById('fWage').value) || 0,
-        region: document.getElementById('fRegion').value,
-        availDate: document.getElementById('fAvailDate').value || '협의',
-        housing: document.getElementById('fHousing').value,
-        car: document.getElementById('fCar').value,
-        certs: Array.from(document.querySelectorAll('#certChips input:checked')).map(el => el.value),
-        history: document.getElementById('fHistory').value.trim(),
-        available: document.getElementById('fAvailableSwitch').checked
-      };
-    }
-
-    function updatePreview() {
-      const d = getFormData();
-      document.getElementById('pvName').textContent = d.name;
-      document.getElementById('pvPhone').textContent = d.phone;
-      document.getElementById('pvTrade').textContent = d.trade;
-      document.getElementById('pvGradeYears').textContent = `${d.grade} / ${d.years}년`;
-      document.getElementById('pvRegion').textContent = d.region;
-      document.getElementById('pvAvailDate').textContent = d.availDate;
-      document.getElementById('pvCar').textContent = d.car;
-      document.getElementById('pvHousing').textContent = d.housing;
-      document.getElementById('pvWage').textContent = d.wage ? `${d.wage}만원 (협의)` : '협의';
-      document.getElementById('pvSafety').textContent = d.certs.some(c => c.includes('기초안전')) ? '이수 완료' : '미체크';
-      document.getElementById('pvCerts').textContent = d.certs.length ? d.certs.join(', ') : '해당 없음';
-      document.getElementById('pvHistory').textContent = d.history || '주요 현장 경력을 입력해 주세요.';
-      document.getElementById('pvToday').textContent = new Date().toISOString().slice(0, 10);
-
-      document.getElementById('availRow').classList.toggle('on', d.available);
-      const chip = document.getElementById('pvAvailChip');
-      chip.className = 'status-chip ' + (d.available ? 'on' : 'off');
-      chip.textContent = d.available ? '투입 가능' : '대기 중';
-    }
-
-    document.querySelectorAll('#certChips .chip').forEach(chip => {
-      chip.addEventListener('click', e => {
-        if (e.target.tagName !== 'INPUT') {
-          const cb = chip.querySelector('input');
-          cb.checked = !cb.checked;
-        }
-        chip.classList.toggle('active', chip.querySelector('input').checked);
-        updatePreview();
-      });
-    });
-    ['fName','fPhone','fGrade','fYears','fWage','fRegion','fAvailDate','fHousing','fCar','fHistory','fAvailableSwitch']
-      .forEach(id => {
-        document.getElementById(id).addEventListener('input', updatePreview);
-        document.getElementById(id).addEventListener('change', updatePreview);
-      });
-
+    // Download .docx & Register Pool
     document.getElementById('btnDownloadDocx').addEventListener('click', () => {
-      if (!document.getElementById('consentRequired').checked) {
-        return showToast('[필수] 이력서 양식 변환 동의에 체크해 주세요.');
-      }
-      const d = getFormData();
+      if (!document.getElementById('consentRequired').checked) return showToast('[필수] 동의에 체크해 주세요.');
+      syncA4Sheet();
       const html = `
         <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
-        <head><meta charset='utf-8'><title>${d.name}_표준이력서</title>
-        <style>
-          body { font-family: 'Malgun Gothic', sans-serif; font-size: 10.5pt; }
-          table { border-collapse: collapse; width: 100%; margin-bottom: 10px; }
-          th, td { border: 1px solid #444; padding: 6px 8px; text-align: left; }
-          th { background: #f4f6f8; width: 20%; }
-          .sheet-title { text-align:center; font-size:18pt; font-weight:bold; }
-          .sheet-sub { text-align:center; font-size:9pt; color:#666; margin-bottom:12px; }
-          .doc-sec { font-weight:bold; margin:12px 0 4px; border-left:3px solid #191f28; padding-left:6px; }
-        </style></head><body>${document.getElementById('resumeSheet').innerHTML}</body></html>`;
+        <head><meta charset='utf-8'><title>${profile.name}_표준이력서</title>
+        <style>body{font-family:'Malgun Gothic',sans-serif;font-size:10.5pt;}table{border-collapse:collapse;width:100%;margin-bottom:10px;}th,td{border:1px solid #444;padding:6px 8px;text-align:left;}th{background:#f4f6f8;width:20%;}.doc-sec{font-weight:bold;margin:12px 0 4px;border-left:3px solid #141413;padding-left:6px;}</style>
+        </head><body>${document.getElementById('a4Sheet').innerHTML}</body></html>`;
       const blob = new Blob(['\ufeff', html], { type: 'application/msword;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `${d.name}_${d.trade}_표준이력서.docx`;
+      a.download = `${profile.name}_${profile.trade}_표준이력서.docx`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast(`${d.name}님 표준 이력서(.docx)를 다운로드했습니다.`);
-    });
-
-    document.getElementById('btnPrintPdf').addEventListener('click', () => {
-      if (!document.getElementById('consentRequired').checked) {
-        return showToast('[필수] 동의에 체크해 주세요.');
-      }
-      window.print();
+      showToast(`${profile.name}님 표준 이력서(.docx) 다운로드 완료`);
     });
 
     document.getElementById('btnRegisterPool').addEventListener('click', async () => {
       if (!document.getElementById('consentRequired').checked) return showToast('[필수] 동의에 체크해 주세요.');
-      if (!document.getElementById('consentOptional').checked) {
-        return showToast('인재풀 등록은 [선택] 동의 시에만 저장됩니다. 이력서 다운로드는 무료 이용 가능합니다.');
-      }
-      const d = getFormData();
+      if (!document.getElementById('consentOptional').checked) return showToast('인재풀 등록은 [선택] 동의가 필요합니다. 이력서 받기는 무료 이용 가능합니다.');
+      syncPassCard();
+      const payload = { ...profile, certs: getVerifiedCertTitles(), optionalConsent: true };
       if (backendType === 'supabase') {
         const res = await fetch(`${sbUrl}/rest/v1/talents`, {
           method: 'POST',
-          headers: { ...sbHeaders(), Prefer: 'return=minimal' },
+          headers: { apikey: sbKey, Authorization: `Bearer ${sbKey}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
           body: JSON.stringify({
-            name: d.name,
-            phone: d.phone,
-            trade: d.trade,
-            grade: d.grade,
-            years: d.years,
-            wage_manwon: d.wage,
-            region: d.region,
-            avail_date: d.availDate && d.availDate !== '협의' ? d.availDate : null,
-            housing: d.housing,
-            car: d.car,
-            certs: d.certs,
-            history: d.history,
-            available: d.available,
-            optional_consent: true
+            name: payload.name, phone: payload.phone, trade: payload.trade, grade: payload.grade, years: payload.years,
+            wage_manwon: payload.wage, region: payload.region, avail_date: payload.availDate, housing: payload.housing,
+            car: payload.car, certs: payload.certs, history: payload.history, available: payload.available, optional_consent: true
           })
         });
-        if (!res.ok) return showToast('Supabase DB 저장 실패 (권한/키 확인 필요)');
+        if (!res.ok) return showToast('Supabase 저장 실패');
         await loadPool();
       } else if (backendType === 'api') {
-        const res = await fetch(`${apiBaseUrl}/api/talents`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ ...d, optionalConsent: true })
-        });
-        const data = await res.json();
-        if (!res.ok) return showToast(data.error || '저장 실패');
+        const res = await fetch(`${apiBaseUrl}/api/talents`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        if (!res.ok) return showToast('DB 저장 실패');
         await loadPool();
       } else {
-        talentPool.unshift({ id: 't_' + Date.now(), ...d, suppressedUntil: null, contacted: false });
+        talentPool.unshift({ id: 't_' + Date.now(), ...payload, suppressedUntil: null, contacted: false });
         savePool();
-        updatePoolCount();
+        updateCounts();
       }
-      showToast(`${d.name}님이 평택·용인 인재풀에 등록됐습니다.`);
+      showToast(`${profile.name}님이 평택·용인 인재풀에 등록됐습니다.`);
       switchView('b2b');
     });
 
-    // ==================== CALCULATOR ====================
-    function won(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
-    function recalcPay() {
-      const daily = Number(document.getElementById('cDailyWage').value) || 0;
-      const empType = document.getElementById('cEmpType').value;
-      const normalDays = Number(document.getElementById('cNormalDays').value) || 0;
-      const ot = Number(document.getElementById('cOvertimeGongsoo').value) || 0;
-      const allow = Number(document.getElementById('cAllowance').value) || 0;
-      const insOpt = document.getElementById('cInsuranceOpt').value;
+    // ==================== MODULE 2: BUILDFORCE DAILY GONGSOO CALENDAR ====================
+    function seedCalData() {
+      try {
+        const saved = localStorage.getItem(CAL_KEY);
+        if (saved) { calData = JSON.parse(saved); return; }
+      } catch {}
+      // Pre-fill realistic Dec 2026 semiconductor site schedule
+      const preset = {
+        '2026-12-01': 1, '2026-12-02': 1.5, '2026-12-03': 1, '2026-12-04': 1.5, '2026-12-05': 1,
+        '2026-12-07': 1, '2026-12-08': 1.5, '2026-12-09': 1, '2026-12-10': 1.5, '2026-12-11': 1, '2026-12-12': 0.5,
+        '2026-12-14': 1, '2026-12-15': 1.5, '2026-12-16': 1, '2026-12-17': 2, '2026-12-18': 1,
+        '2026-12-21': 1, '2026-12-22': 1.5, '2026-12-23': 1, '2026-12-24': 1, '2026-12-26': 1,
+        '2026-12-28': 1, '2026-12-29': 1.5
+      };
+      calData = preset;
+    }
+    function saveCalData() { try { localStorage.setItem(CAL_KEY, JSON.stringify(calData)); } catch {} }
+    function dayKey(y, m, d) { return `${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`; }
 
-      const totalG = normalDays + ot;
-      const wageGross = totalG * daily;
-      const gross = wageGross + allow;
-      let rows = [], deduct = 0;
+    function renderCalendar() {
+      document.getElementById('calMonthTitle').textContent = `${calYear}년 ${calMonth}월`;
+      const firstDow = new Date(calYear, calMonth - 1, 1).getDay();
+      const daysInMonth = new Date(calYear, calMonth, 0).getDate();
+      if (selectedDay > daysInMonth) selectedDay = daysInMonth;
+
+      let html = '';
+      for (let i = 0; i < firstDow; i++) html += `<div class="cal-cell empty"></div>`;
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dow = (firstDow + d - 1) % 7;
+        const k = dayKey(calYear, calMonth, d);
+        const g = Number(calData[k] || 0);
+        const cls = g === 1 ? 'g-10' : g === 1.5 ? 'g-15' : g === 2 ? 'g-20' : g === 0.5 ? 'g-05' : 'g-00';
+        html += `
+          <button type="button" class="cal-cell ${dow === 0 ? 'sun' : dow === 6 ? 'sat' : ''} ${d === selectedDay ? 'selected' : ''}" onclick="selectCalDay(${d})">
+            <span class="cal-day-num tabular">${d}</span>
+            <span class="g-badge tabular ${cls}">${g > 0 ? g.toFixed(1) : '·'}</span>
+          </button>`;
+      }
+      document.getElementById('calGrid').innerHTML = html;
+
+      const curG = Number(calData[dayKey(calYear, calMonth, selectedDay)] || 0);
+      document.getElementById('selectedDateLabel').textContent = `${calMonth}월 ${selectedDay}일 공수`;
+      document.querySelectorAll('#stampBtns .stamp-btn').forEach(b => {
+        b.classList.toggle('active', Number(b.dataset.g) === curG);
+      });
+      calcMonthlyWallet();
+    }
+
+    function selectCalDay(d) { selectedDay = d; renderCalendar(); }
+    document.querySelectorAll('#stampBtns .stamp-btn').forEach(b => b.addEventListener('click', () => {
+      const k = dayKey(calYear, calMonth, selectedDay);
+      const val = Number(b.dataset.g);
+      if (val === 0) delete calData[k];
+      else calData[k] = val;
+      saveCalData();
+      renderCalendar();
+    }));
+    document.getElementById('btnPrevMonth').addEventListener('click', () => {
+      calMonth--; if (calMonth < 1) { calMonth = 12; calYear--; } renderCalendar();
+    });
+    document.getElementById('btnNextMonth').addEventListener('click', () => {
+      calMonth++; if (calMonth > 12) { calMonth = 1; calYear++; } renderCalendar();
+    });
+    document.querySelectorAll('#empTypePills .pill-btn').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#empTypePills .pill-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      empType = b.dataset.emp;
+      calcMonthlyWallet();
+    }));
+    document.getElementById('calWageInput').addEventListener('input', calcMonthlyWallet);
+
+    function calcMonthlyWallet() {
+      const prefix = `${calYear}-${String(calMonth).padStart(2,'0')}-`;
+      let totalG = 0, workDays = 0;
+      Object.entries(calData).forEach(([k, v]) => {
+        if (k.startsWith(prefix) && Number(v) > 0) { totalG += Number(v); workDays++; }
+      });
+      const daily = (Number(document.getElementById('calWageInput').value) || 27) * 10000;
+      const gross = totalG * daily;
+      let deduct = 0, rows = [];
 
       if (empType === 'daily') {
-        const avgDay = normalDays > 0 ? wageGross / normalDays : daily;
-        const inc = Math.max(0, avgDay - 150000) * 0.027 * normalDays;
+        const avgDay = workDays > 0 ? gross / workDays : 0;
+        const inc = Math.max(0, avgDay - 150000) * 0.027 * workDays;
         const loc = inc * 0.1;
-        const emp = wageGross * 0.009;
-        const pen = insOpt === 'full' ? Math.min(wageGross, 6170000) * 0.045 : 0;
-        const hlth = insOpt === 'full' ? wageGross * 0.03545 : 0;
-        const ltc = hlth * 0.1295;
-        deduct = inc + loc + emp + pen + hlth + ltc;
+        const emp = gross * 0.009;
+        const over8 = workDays >= 8;
+        const pen = over8 ? Math.min(gross, 6170000) * 0.045 : 0;
+        const hlth = over8 ? gross * 0.03545 * 1.1295 : 0;
+        deduct = inc + loc + emp + pen + hlth;
         rows = [
-          [`공수 급여 (${totalG}공수)`, won(wageGross), false],
-          ['식대 · 숙소 수당', won(allow), false],
-          ['일용근로소득세 (일 15만 비과세 후 2.7%)', '-' + won(inc), true],
-          ['지방소득세', '-' + won(loc), true],
+          [`세전 공수 급여 (${totalG.toFixed(1)}공수)`, won(gross), false],
+          ['일용근로소득세·지방세 (일 15만 비과세)', '-' + won(inc + loc), true],
           ['고용보험 (0.9%)', '-' + won(emp), true],
-          ['국민연금 (4.5%)', '-' + won(pen), true],
-          ['건강보험 · 장기요양', '-' + won(hlth + ltc), true]
+          [over8 ? '국민연금 · 건강보험 (월 8일↑ 적용)' : '국민·건강보험 (월 8일 미만 미적용)', '-' + won(pen + hlth), true]
         ];
       } else if (empType === 'freelance') {
-        const t3 = wageGross * 0.03, t03 = wageGross * 0.003;
-        deduct = t3 + t03;
+        deduct = gross * 0.033;
         rows = [
-          [`공수 용역비 (${totalG}공수)`, won(wageGross), false],
-          ['별도 수당', won(allow), false],
-          ['사업소득세 (3.0%)', '-' + won(t3), true],
-          ['지방소득세 (0.3%)', '-' + won(t03), true]
+          [`세전 공수 용역비 (${totalG.toFixed(1)}공수)`, won(gross), false],
+          ['사업소득 원천징수 (3.3%)', '-' + won(deduct), true]
         ];
       } else {
-        const ins = wageGross * 0.094, tax = wageGross * 0.028;
-        deduct = ins + tax;
+        deduct = gross * 0.122;
         rows = [
-          [`환산 급여 (${totalG}공수)`, won(wageGross), false],
-          ['비과세 수당', won(allow), false],
-          ['4대보험 근로자 부담분 (약 9.4%)', '-' + won(ins), true],
-          ['근로소득세 · 지방세 (추정)', '-' + won(tax), true]
+          [`세전 환산 급여 (${totalG.toFixed(1)}공수)`, won(gross), false],
+          ['4대보험 · 근로소득세 추정 (약 12.2%)', '-' + won(deduct), true]
         ];
       }
       const net = gross - deduct;
-      const rate = gross > 0 ? ((deduct / gross) * 100).toFixed(1) : '0.0';
-      document.getElementById('resNetPay').textContent = won(net);
-      document.getElementById('resTotalGongsoo').textContent = `${totalG.toFixed(1)}공수`;
-      document.getElementById('resGross').textContent = won(gross);
-      document.getElementById('resDeduct').textContent = `-${won(deduct)} (${rate}%)`;
-      document.getElementById('calcBreakdown').innerHTML = rows.map(([k, v, isNeg]) =>
-        `<div class="deduct-row"><span>${k}</span><span class="tabular ${isNeg ? 'neg' : ''}">${v}</span></div>`
+      const pct = gross > 0 ? ((deduct / gross) * 100).toFixed(1) : '0.0';
+      document.getElementById('calNetPay').textContent = won(net);
+      document.getElementById('calTotalG').textContent = `${totalG.toFixed(1)}공수`;
+      document.getElementById('calWorkDays').textContent = `${workDays}일`;
+      document.getElementById('calDeductPct').textContent = `${pct}%`;
+      document.getElementById('calLedger').innerHTML = rows.map(([k, v, neg]) =>
+        `<div class="ledger-row"><span>${k}</span><strong class="tabular" style="color:${neg ? 'var(--red)' : 'var(--ink)'};">${v}</strong></div>`
       ).join('');
     }
-    document.querySelectorAll('[data-preset]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('[data-preset]').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const [w, d, o, a] = btn.dataset.preset.split(',').map(Number);
-        document.getElementById('cDailyWage').value = w;
-        document.getElementById('cNormalDays').value = d;
-        document.getElementById('cOvertimeGongsoo').value = o;
-        document.getElementById('cAllowance').value = a;
-        recalcPay();
-      });
-    });
-    ['cDailyWage','cEmpType','cNormalDays','cOvertimeGongsoo','cAllowance','cInsuranceOpt'].forEach(id => {
-      document.getElementById(id).addEventListener('input', recalcPay);
-      document.getElementById(id).addEventListener('change', recalcPay);
+
+    document.getElementById('btnCopyStatement').addEventListener('click', () => {
+      const text = `[공수PRO ${calYear}년 ${calMonth}월 정산]\n누적: ${document.getElementById('calTotalG').textContent} (${document.getElementById('calWorkDays').textContent})\n예상 실수령: ${document.getElementById('calNetPay').textContent}`;
+      navigator.clipboard?.writeText(text).catch(() => {});
+      showToast('이번 달 공수 정산 명세서를 복사했습니다.');
     });
 
-    // ==================== B2B PORTAL ====================
+    // ==================== MODULE 3: RIGUP COMPLIANCE WALLET ====================
+    function loadWallet() {
+      try {
+        const saved = localStorage.getItem(WALLET_KEY);
+        wallet = saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(DEFAULT_WALLET));
+      } catch { wallet = JSON.parse(JSON.stringify(DEFAULT_WALLET)); }
+    }
+    function saveWallet() { try { localStorage.setItem(WALLET_KEY, JSON.stringify(wallet)); } catch {} }
+
+    function renderWallet() {
+      const done = wallet.filter(w => w.verified).length;
+      const pct = Math.round((done / wallet.length) * 100);
+      document.getElementById('walletPct').textContent = `${pct}% (${done}/${wallet.length})`;
+      document.getElementById('walletFill').style.width = `${pct}%`;
+      document.getElementById('walletMsg').textContent = done >= 4
+        ? '평택·용인 반도체 1차 협력사 즉시 투입 기준 충족'
+        : '기초안전이수증과 현장 안전이수를 등록하면 매칭률이 올라가요.';
+
+      document.getElementById('walletList').innerHTML = wallet.map(w => `
+        <div class="cred-card ${w.verified ? 'verified' : ''}" onclick="toggleCred('${w.id}')">
+          <div>
+            <div class="cred-title">${w.title}</div>
+            <div class="cred-meta">${w.sub}</div>
+          </div>
+          <span class="cred-pill ${w.verified ? 'ok' : 'miss'}">${w.verified ? '등록완료' : '미등록'}</span>
+        </div>
+      `).join('');
+      syncPassCard();
+    }
+    function toggleCred(id) {
+      const item = wallet.find(w => w.id === id);
+      if (!item) return;
+      item.verified = !item.verified;
+      saveWallet();
+      renderWallet();
+      showToast(`${item.title} → ${item.verified ? '등록완료' : '미등록'}`);
+    }
+    document.getElementById('btnCopyWallet').addEventListener('click', () => {
+      const list = wallet.map(w => `- ${w.title}: ${w.verified ? '등록완료' : '미등록'}`).join('\n');
+      navigator.clipboard?.writeText(`[공수PRO 안전서류 현황 · ${profile.name}]\n${list}`).catch(() => {});
+      showToast('안전서류 제출 요약을 복사했습니다.');
+    });
+
+    // ==================== MODULE 4: B2B COMMAND CENTER (MAP + MATCH % + RED X + SAM) ====================
+    function scoreCandidate(t) {
+      const rTrade = document.getElementById('reqTrade').value;
+      const rRegion = document.getElementById('reqRegion').value;
+      const rMaxWage = Number(document.getElementById('reqMaxWage').value) || 99;
+      const rCar = document.getElementById('reqCar').checked;
+      const rNoHouse = document.getElementById('reqNoHousing').checked;
+      const rSafety = document.getElementById('reqSafety').checked;
+
+      const checks = [];
+      if (rTrade) {
+        const ok = t.trade.includes(rTrade);
+        checks.push({ ok, label: ok ? `공종 일치 (${t.trade})` : `공종 상이 (${t.trade})` });
+      }
+      if (rRegion) {
+        const ok = t.region.includes(rRegion) || (t.region.includes('평택·용인') && (rRegion === '평택' || rRegion === '용인'));
+        checks.push({ ok, label: ok ? `권역 일치` : `${rRegion} 권역 외` });
+      }
+      if (rMaxWage < 99) {
+        const ok = (t.wage || 0) <= rMaxWage;
+        checks.push({ ok, label: ok ? `단가 ${t.wage}만 (예산 내)` : `단가 ${t.wage}만 (+${t.wage - rMaxWage}만 초과)` });
+      }
+      if (rCar) {
+        const ok = (t.car || '').includes('자차 보유');
+        checks.push({ ok, label: ok ? '자차 보유' : '자차 없음' });
+      }
+      if (rNoHouse) {
+        const ok = (t.housing || '').includes('불필요');
+        checks.push({ ok, label: ok ? '자택 통근' : '숙소 제공 필요' });
+      }
+      if (rSafety) {
+        const ok = (t.certs || []).some(c => c.includes('기초안전'));
+        checks.push({ ok, label: ok ? '기초안전 이수' : '기초안전 미확인' });
+      }
+
+      const total = checks.length || 1;
+      const passed = checks.filter(c => c.ok).length;
+      const pct = Math.round((passed / total) * 100);
+      return { pct, checks };
+    }
+
+    function updateMapCounts() {
+      const activePool = talentPool.filter(t => !t.suppressedUntil && t.available);
+      ['평택', '용인', '화성', '이천'].forEach(r => {
+        const cnt = activePool.filter(t => t.region.includes(r) || (t.region.includes('평택·용인') && (r === '평택' || r === '용인'))).length;
+        const el = document.getElementById('cnt-' + r);
+        if (el) el.textContent = cnt;
+      });
+    }
+
+    function renderB2B() {
+      updateMapCounts();
+      const scope = document.getElementById('reqAvailScope').value;
+      const baseList = talentPool.filter(t => scope === 'all' || (t.available && !t.suppressedUntil));
+      const ranked = baseList.map(t => ({ t, score: scoreCandidate(t) }))
+        .sort((a, b) => b.score.pct - a.score.pct);
+
+      const grid = document.getElementById('candGrid');
+      if (!ranked.length) {
+        grid.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--ink-2);padding:40px;">표시할 기술자가 없습니다.</div>`;
+        return;
+      }
+
+      grid.innerHTML = ranked.map(({ t, score }) => {
+        const isSup = !!t.suppressedUntil;
+        const canSee = t.contactRevealed !== undefined ? t.contactRevealed : (t.contacted && (passMode === 'active' || passMode === 'paused'));
+        const dName = t.contactRevealed !== undefined ? t.name : (canSee ? t.name : maskName(t.name));
+        const dPhone = t.contactRevealed !== undefined ? t.phone : (canSee ? t.phone : maskPhone(t.phone));
+        const mCls = score.pct >= 85 ? 'match-high' : score.pct >= 65 ? 'match-mid' : 'match-low';
+        return `
+          <article class="cand-card ${isSup ? 'suppressed' : ''}">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+              <div>
+                <div style="font-size:16px;font-weight:800;">${dName} <span style="font-size:13px;font-weight:600;color:var(--ink-2);margin-left:4px;">${t.grade} · ${t.years}년</span></div>
+                <div style="font-size:13px;font-weight:700;color:var(--blue);margin-top:2px;">${t.trade} · ${t.region}</div>
+              </div>
+              ${isSup
+                ? `<span class="cred-pill miss" style="background:var(--amber-soft);color:var(--amber);">90일 비공개 (~${t.suppressedUntil})</span>`
+                : `<span class="match-pill tabular ${mCls}">매칭 ${score.pct}%</span>`
+              }
+            </div>
+
+            <!-- BlueRecruit Matched ✓ & Unmet Red ✕ Indicators -->
+            <div class="criteria-row">
+              ${score.checks.map(c => `<span class="crit ${c.ok ? 'ok' : 'miss'}">${c.ok ? '✓' : '✕'} ${c.label}</span>`).join('')}
+            </div>
+
+            <div style="font-size:13px;color:var(--ink-2);background:var(--bg);padding:10px 12px;border-radius:10px;line-height:1.5;">
+              ${t.history}
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px;border-top:1px solid var(--line);">
+              <span class="tabular" style="font-size:13px;font-weight:700;color:${canSee ? 'var(--green)' : 'var(--ink-2)'};">
+                ${dPhone}${canSee ? ' (대화 유지)' : ' · 수락 시 공개'}
+              </span>
+              <div style="display:flex;gap:6px;">
+                ${!isSup && !t.contacted ? `<button type="button" class="btn btn-obsidian btn-sm" onclick="openSamBridge('${t.id}')">연락 요청</button>` : ''}
+                ${!isSup && t.contacted ? `<button type="button" class="btn btn-blue btn-sm" onclick="confirmHireSuppress('${t.id}')">채용 확정 · 90일 비공개</button>` : ''}
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    // Map Pin clicks
+    document.querySelectorAll('.map-pin').forEach(pin => pin.addEventListener('click', () => {
+      document.getElementById('reqRegion').value = pin.dataset.mapRegion;
+      renderB2B();
+      showToast(`${pin.dataset.mapRegion} 권역 기준으로 매칭률을 다시 계산했습니다.`);
+    }));
+    document.getElementById('btnResetMap').addEventListener('click', () => {
+      document.getElementById('reqRegion').value = '';
+      renderB2B();
+    });
+    ['reqTrade','reqRegion','reqMaxWage','reqAvailScope'].forEach(id => document.getElementById(id).addEventListener('change', renderB2B));
+    document.querySelectorAll('#reqChecks label').forEach(lbl => lbl.addEventListener('click', e => {
+      if (e.target.tagName !== 'INPUT') {
+        const cb = lbl.querySelector('input');
+        cb.checked = !cb.checked;
+      }
+      lbl.classList.toggle('active', lbl.querySelector('input').checked);
+      renderB2B();
+    }));
+
+    // Weekly Pause Pass + Sam Bridge + 90-Day Suppression
     function updatePassUI() {
-      const pill = document.getElementById('passStatusPill');
+      const badge = document.getElementById('b2bPassBadge');
       const toggle = document.getElementById('btnTogglePass');
       const pause = document.getElementById('btnPausePass');
       if (passMode === 'free') {
-        pill.className = 'pass-pill';
-        pill.textContent = '무료 검색 모드';
-        toggle.textContent = '주간 연락 패스 켜기 (5만/주)';
-        pause.style.display = 'none';
+        badge.className = 'cred-pill miss'; badge.textContent = '무료 검색 모드';
+        toggle.textContent = '주간 패스 켜기 (5만/주)'; pause.style.display = 'none';
       } else if (passMode === 'active') {
-        pill.className = 'pass-pill active';
-        pill.textContent = '주간 패스 활성 중 (50,000원/주)';
-        toggle.textContent = '무료 모드 전환';
-        pause.style.display = 'inline-flex';
+        badge.className = 'cred-pill ok'; badge.textContent = '주간 패스 활성 (50,000원/주)';
+        toggle.textContent = '무료 모드'; pause.style.display = 'inline-flex';
       } else {
-        pill.className = 'pass-pill paused';
-        pill.textContent = '일시정지 중 · 기존 대화 유지';
-        toggle.textContent = '주간 패스 재개';
-        pause.style.display = 'none';
+        badge.className = 'cred-pill miss'; badge.style.background = 'var(--amber-soft)'; badge.style.color = 'var(--amber)';
+        badge.textContent = '일시정지 · 기존 대화 유지'; toggle.textContent = '패스 재개'; pause.style.display = 'none';
       }
-      renderTalentGrid();
+      renderB2B();
     }
 
     document.getElementById('btnTogglePass').addEventListener('click', async () => {
@@ -1936,8 +2066,7 @@
       if (backendType === 'api') {
         const res = await fetch(`${apiBaseUrl}/api/pass`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ passMode: next }) });
         const data = await res.json();
-        passMode = data.passMode;
-        talentPool = data.talents;
+        passMode = data.passMode; talentPool = data.talents;
       } else passMode = next;
       updatePassUI();
       showToast(passMode === 'active' ? '주간 연락 패스(50,000원/주)가 켜졌습니다.' : '무료 검색 모드로 전환했습니다.');
@@ -1947,39 +2076,44 @@
       if (backendType === 'api') {
         const res = await fetch(`${apiBaseUrl}/api/pass`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ passMode: 'paused' }) });
         const data = await res.json();
-        passMode = data.passMode;
-        talentPool = data.talents;
+        passMode = data.passMode; talentPool = data.talents;
       } else passMode = 'paused';
       updatePassUI();
-      showToast('주간 패스를 일시정지했습니다. 기존 연결 대화는 그대로 유지됩니다.');
+      showToast('주간 패스를 일시정지했습니다. 기존 연결 대화는 유지됩니다.');
     });
 
-    async function requestContact(id) {
-      if (passMode !== 'active') return showToast('신규 연락 요청은 주간 패스(50,000원/주)를 켜면 바로 보낼 수 있습니다.');
+    function openSamBridge(id) {
+      if (passMode !== 'active') return showToast('연락 요청은 주간 패스(50,000원/주 · 언제든 Pause)를 켜면 바로 보낼 수 있습니다.');
+      const t = talentPool.find(x => x.id === id);
+      if (!t) return;
+      samTargetId = id;
+      document.getElementById('samTitle').textContent = `${t.contactRevealed ? t.name : maskName(t.name)}님에게 제안 보내기`;
+      document.getElementById('samMessage').value = `안녕하세요, 평택·용인 반도체 1차 협력사 공무팀입니다. ${t.trade} (${t.grade}) 포지션 일당 ${t.wage}만 조건으로 바로 투입 가능하실지 짧은 통화 요청드립니다.`;
+      document.getElementById('samModal').classList.add('open');
+    }
+
+    document.getElementById('btnSendSam').addEventListener('click', async () => {
+      if (!samTargetId) return;
+      document.getElementById('samModal').classList.remove('open');
       if (backendType === 'api') {
-        const res = await fetch(`${apiBaseUrl}/api/talents/${id}/contact`, { method: 'POST' });
-        if (!res.ok) return showToast('연락 요청 처리에 실패했습니다.');
+        const res = await fetch(`${apiBaseUrl}/api/talents/${samTargetId}/contact`, { method: 'POST' });
+        if (!res.ok) return showToast('연락 요청 실패');
         await loadPool();
       } else {
-        const t = talentPool.find(x => x.id === id);
-        if (t) { t.contacted = true; savePool(); renderTalentGrid(); }
+        const t = talentPool.find(x => x.id === samTargetId);
+        if (t) { t.contacted = true; savePool(); renderB2B(); }
       }
-      showToast('후보자에게 연락 요청을 보냈습니다. 수락 시 연락처가 공개됩니다.');
-    }
+      showToast('제안 알림 발송 완료! 후보자 수락 시 연락처가 공개됩니다.');
+    });
 
     async function confirmHireSuppress(id) {
       let until = new Date(Date.now() + 90 * 86400000).toISOString().slice(0, 10);
       if (backendType === 'supabase') {
         const res = await fetch(`${sbUrl}/rest/v1/rpc/confirm_hire_suppress`, {
-          method: 'POST',
-          headers: sbHeaders(),
+          method: 'POST', headers: { apikey: sbKey, Authorization: `Bearer ${sbKey}`, 'Content-Type': 'application/json' },
           body: JSON.stringify({ p_talent_id: id })
         });
-        if (res.ok) {
-          const val = await res.json();
-          if (val) until = String(val).slice(0, 10);
-          await loadPool();
-        }
+        if (res.ok) { const v = await res.json(); if (v) until = String(v).slice(0, 10); await loadPool(); }
       } else if (backendType === 'api') {
         const res = await fetch(`${apiBaseUrl}/api/talents/${id}/suppress`, { method: 'POST' });
         const data = await res.json();
@@ -1987,84 +2121,72 @@
         await loadPool();
       } else {
         const t = talentPool.find(x => x.id === id);
-        if (t) { t.suppressedUntil = until; savePool(); updatePoolCount(); renderTalentGrid(); }
+        if (t) { t.suppressedUntil = until; savePool(); updateCounts(); renderB2B(); }
       }
-      showToast(`채용 확정 완료. ${until}까지 3개월간 타 협력사 검색에서 비공개됩니다.`);
+      showToast(`채용 확정 완료! ${until}까지 90일간 타사 검색에서 자동 비공개됩니다.`);
     }
 
-    document.querySelectorAll('#b2bTradeFilter .chip').forEach(c => {
-      c.addEventListener('click', () => {
-        document.querySelectorAll('#b2bTradeFilter .chip').forEach(x => x.classList.remove('active'));
-        c.classList.add('active');
-        selectedB2bTrade = c.dataset.filterTrade;
-        renderTalentGrid();
-      });
-    });
-    ['sRegion','sHousing','sCar','sAvail'].forEach(id => document.getElementById(id).addEventListener('change', renderTalentGrid));
+    // ==================== CLOUD DB / API LOADER ====================
+    function updateCounts() {
+      const visible = talentPool.filter(t => !t.suppressedUntil && t.available).length;
+      document.getElementById('topPoolCount').textContent = visible;
+    }
+    function savePool() { if (backendType === 'local') { try { localStorage.setItem(POOL_KEY, JSON.stringify(talentPool)); } catch {} } }
 
-    function renderTalentGrid() {
-      const fRegion = document.getElementById('sRegion').value;
-      const fHousing = document.getElementById('sHousing').value;
-      const fCar = document.getElementById('sCar').value;
-      const fAvail = document.getElementById('sAvail').value;
+    async function loadPool() {
+      const cfg = window.GONGSU_CONFIG || {};
+      sbUrl = String(cfg.SUPABASE_URL || '').trim().replace(/\/$/, '');
+      sbKey = String(cfg.SUPABASE_ANON_KEY || '').trim();
+      apiBaseUrl = String(cfg.RENDER_API_URL || '').trim().replace(/\/$/, '');
 
-      const list = talentPool.filter(t => {
-        if (selectedB2bTrade && !t.trade.includes(selectedB2bTrade)) return false;
-        if (fRegion && !t.region.includes(fRegion)) return false;
-        if (fHousing && !t.housing.includes(fHousing)) return false;
-        if (fCar && !t.car.includes(fCar)) return false;
-        if (fAvail === 'onlyAvailable' && (!t.available || t.suppressedUntil)) return false;
-        return true;
-      });
-
-      const grid = document.getElementById('talentGrid');
-      if (!list.length) {
-        grid.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--ink-2);padding:40px 20px;">조건에 맞는 기술자가 없습니다. 필터를 조정해 보세요.</div>`;
-        return;
+      if (sbUrl && sbKey) {
+        try {
+          const res = await fetch(`${sbUrl}/rest/v1/public_talents_masked?select=*&order=created_at.desc`, {
+            headers: { apikey: sbKey, Authorization: `Bearer ${sbKey}` }
+          });
+          if (res.ok) {
+            const rows = await res.json();
+            backendType = 'supabase';
+            talentPool = rows.length ? rows.map(r => ({
+              id: r.id, name: r.masked_name, phone: '010-****-****', trade: r.trade, grade: r.grade,
+              years: r.years || 0, wage: r.wage_manwon || 0, region: r.region, availDate: r.avail_date || '협의',
+              housing: r.housing, car: r.car, certs: Array.isArray(r.certs) ? r.certs : [], history: r.history || '',
+              available: r.available !== false, suppressedUntil: r.suppressed_until ? String(r.suppressed_until).slice(0,10) : null,
+              contacted: false, contactRevealed: false
+            })) : JSON.parse(JSON.stringify(DEFAULT_TALENTS));
+            document.getElementById('dbBadgeText').textContent = 'Supabase 24h';
+            updateCounts(); updatePassUI(); return;
+          }
+        } catch {}
       }
-
-      grid.innerHTML = list.map(t => {
-        const isSup = !!t.suppressedUntil;
-        const canSee = t.contactRevealed !== undefined ? t.contactRevealed : (t.contacted && (passMode === 'active' || passMode === 'paused'));
-        const dName = t.contactRevealed !== undefined ? t.name : (canSee ? t.name : maskName(t.name));
-        const dPhone = t.contactRevealed !== undefined ? t.phone : (canSee ? t.phone : maskPhone(t.phone));
-        return `
-          <article class="t-card ${isSup ? 'suppressed' : ''}">
-            <div class="t-top">
-              <div>
-                <div class="t-name">${dName}</div>
-                <div class="t-role">${t.trade} · ${t.grade} (${t.years}년)</div>
-                <div class="t-sub tabular">${t.region} · 투입 ${t.availDate} · 일당 ${t.wage}만</div>
-              </div>
-              ${isSup
-                ? `<span class="status-chip sup">3개월 비공개 (~${t.suppressedUntil})</span>`
-                : `<span class="status-chip ${t.available ? 'on' : 'off'}">${t.available ? '투입 가능' : '대기'}</span>`
-              }
-            </div>
-
-            <div class="t-tags">
-              <span class="t-tag">${t.car}</span>
-              <span class="t-tag">${t.housing}</span>
-              ${(t.certs || []).slice(0, 3).map(c => `<span class="t-tag">${c}</span>`).join('')}
-            </div>
-
-            <div class="t-hist">${t.history}</div>
-
-            <div class="t-foot">
-              <span class="t-phone tabular ${canSee ? 'open' : ''}">${dPhone}${canSee ? ' (대화 유지)' : ' · 수락 시 공개'}</span>
-              <div>
-                ${!isSup && !t.contacted ? `<button type="button" class="btn btn-primary btn-sm" onclick="requestContact('${t.id}')">연락 요청</button>` : ''}
-                ${!isSup && t.contacted ? `<button type="button" class="btn btn-dark btn-sm" onclick="confirmHireSuppress('${t.id}')">채용 확정 · 3개월 비공개</button>` : ''}
-              </div>
-            </div>
-          </article>
-        `;
-      }).join('');
+      if (apiBaseUrl || location.protocol.startsWith('http')) {
+        try {
+          const res = await fetch(`${apiBaseUrl}/api/talents`);
+          if (res.ok) {
+            const data = await res.json();
+            backendType = 'api';
+            passMode = data.passMode || 'free';
+            talentPool = data.talents || [];
+            document.getElementById('dbBadgeText').textContent = '실DB 연동';
+            updateCounts(); updatePassUI(); return;
+          }
+        } catch {}
+      }
+      backendType = 'local';
+      document.getElementById('dbBadgeText').textContent = '평택·용인';
+      try {
+        const saved = localStorage.getItem(POOL_KEY);
+        talentPool = saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(DEFAULT_TALENTS));
+      } catch { talentPool = JSON.parse(JSON.stringify(DEFAULT_TALENTS)); }
+      updateCounts(); updatePassUI();
     }
 
     // Init
-    updatePreview();
-    recalcPay();
+    loadWallet();
+    seedCalData();
+    renderCalendar();
+    renderWallet();
+    syncPassCard();
     loadPool();
   </script>
 </body>
