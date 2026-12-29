@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
   <title>공수PRO — 원하는 회사 양식 그대로 자동 변환 · 공수 달력 · 안전서류</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
@@ -33,13 +33,22 @@
       --radius-md: 11px;
       --shadow-sm: 0 2px 10px rgba(20, 20, 19, 0.04);
       --shadow-md: 0 12px 30px rgba(20, 20, 19, 0.08);
+      --spring: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @property --beam-angle {
+      syntax: "<angle>";
+      initial-value: 0deg;
+      inherits: false;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
       margin: 0;
       padding: 0;
-      background: var(--bg);
+      background:
+        radial-gradient(640px 280px at 50% -60px, rgba(37, 99, 235, 0.065), transparent 72%),
+        var(--bg);
       color: var(--ink);
       font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
       font-size: 15px;
@@ -50,6 +59,82 @@
       -webkit-font-smoothing: antialiased;
     }
     .tabular { font-variant-numeric: tabular-nums; }
+
+    /* ===== v4 Studio Micro-Interactions (#97 X High-Bookmark Patterns) ===== */
+    @keyframes beamSpin { to { --beam-angle: 360deg; } }
+    @keyframes docScan {
+      0% { transform: translateY(-120%); opacity: 0; }
+      12% { opacity: 1; }
+      88% { opacity: 1; }
+      100% { transform: translateY(420%); opacity: 0; }
+    }
+    @keyframes textShimmer {
+      0% { background-position: 180% 0; }
+      100% { background-position: -180% 0; }
+    }
+    @keyframes chipIn {
+      from { opacity: 0; transform: translateY(6px) scale(0.94); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes spinIcon { to { transform: rotate(360deg); } }
+    @keyframes sheetSlideUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes passSheen {
+      0% { transform: translateX(-140%) skewX(-20deg); }
+      100% { transform: translateX(260%) skewX(-20deg); }
+    }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.45; }
+    }
+
+    .shimmer-text {
+      display: inline-block;
+      background: linear-gradient(90deg, #1d4ed8 0%, #38bdf8 35%, #1d4ed8 70%, #1d4ed8 100%);
+      background-size: 240% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent !important;
+      animation: textShimmer 1.35s linear infinite;
+      font-weight: 700;
+    }
+
+    /* Live Mapping Pipeline Strip (3-second immediate clarity) */
+    .v4-flow-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 9px 12px;
+      margin-bottom: 14px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 0 2px 10px rgba(20, 20, 19, 0.03);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    .flow-node {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--bg);
+      transition: background 0.25s var(--spring), color 0.25s var(--spring), transform 0.25s var(--spring);
+      white-space: nowrap;
+    }
+    .flow-node.ready { background: var(--green-soft); color: var(--green); }
+    .flow-node.active { background: var(--blue-soft); color: var(--blue); }
+    .flow-dot {
+      width: 6px; height: 6px; border-radius: 50%; background: var(--line-strong); flex-shrink: 0;
+    }
+    .flow-node.ready .flow-dot { background: var(--green); }
+    .flow-node.active .flow-dot { background: var(--blue); animation: pulseDot 1.3s ease-in-out infinite; }
+    .flow-arrow { color: var(--ink-3); font-size: 11px; flex-shrink: 0; }
 
     /* ===== Minimal Header ===== */
     .topbar {
@@ -173,28 +258,87 @@
     }
     .card + .card { margin-top: 12px; }
 
-    /* Two-slot Upload Cards */
+    /* Two-slot Upload Cards (v4 Animated Border Beam + Magnetic Drag + Laser Scan) */
     .slot-card {
+      position: relative;
+      overflow: hidden;
       background: var(--white);
       border: 1.5px solid var(--line);
       border-radius: var(--radius-xl);
       padding: 16px 18px;
       margin-bottom: 12px;
       box-shadow: var(--shadow-sm);
-      transition: border-color 0.15s;
+      transition: transform 220ms var(--spring), border-color 200ms ease, box-shadow 220ms var(--spring), background-color 200ms ease;
     }
-    .slot-card.filled { border-color: var(--green); background: #fbfefd; }
+    .slot-card:hover {
+      border-color: var(--line-strong);
+      box-shadow: 0 8px 24px rgba(20, 20, 19, 0.06);
+    }
+    .slot-card.filled {
+      border-color: #86efac;
+      background: linear-gradient(180deg, #ffffff 0%, #f6fef9 100%);
+    }
+    .slot-card.is-dragover,
+    .slot-card.is-scanning,
+    .b2b-tpl-banner.is-dragover,
+    .b2b-tpl-banner.is-scanning {
+      border: 2px solid transparent !important;
+      background:
+        linear-gradient(#ffffff, #f8fbff) padding-box,
+        conic-gradient(from var(--beam-angle), transparent 64%, #2563eb 84%, #38bdf8 94%, transparent) border-box !important;
+      animation: beamSpin 1.35s linear infinite;
+      box-shadow: 0 14px 32px rgba(37, 99, 235, 0.14);
+    }
+    .slot-card.is-dragover,
+    .b2b-tpl-banner.is-dragover {
+      transform: scale(1.015);
+    }
+    .scan-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 180ms ease;
+      z-index: 4;
+      background: linear-gradient(180deg, rgba(37, 99, 235, 0.04) 0%, transparent 100%);
+    }
+    .slot-card.is-scanning .scan-overlay,
+    .b2b-tpl-banner.is-scanning .scan-overlay {
+      opacity: 1;
+    }
+    .scan-beam {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 36px;
+      background: linear-gradient(180deg, transparent 0%, rgba(37, 99, 235, 0.18) 72%, #2563eb 94%, transparent 100%);
+      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.35);
+      animation: docScan 1.05s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    .slot-drag-hint {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-3);
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .slot-card.filled .slot-drag-hint { color: var(--green); }
     .slot-head {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
+      position: relative;
+      z-index: 2;
     }
     .slot-num {
       display: inline-grid;
       place-items: center;
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
       background: var(--obsidian);
       color: #fff;
@@ -202,11 +346,14 @@
       font-weight: 800;
       flex-shrink: 0;
       margin-top: 1px;
+      transition: transform 220ms var(--spring), background-color 200ms ease;
     }
-    .slot-card.filled .slot-num { background: var(--green); }
-    .slot-title { font-size: 15.5px; font-weight: 800; color: var(--ink); }
+    .slot-card.filled .slot-num { background: var(--green); transform: scale(1.06); }
+    .slot-title { font-size: 15.5px; font-weight: 800; color: var(--ink); letter-spacing: -0.3px; }
     .slot-desc { font-size: 12.5px; color: var(--ink-2); margin-top: 3px; }
     .slot-actions {
+      position: relative;
+      z-index: 2;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -231,7 +378,9 @@
       padding: 8px 13px;
       border-radius: 999px;
       cursor: pointer;
+      transition: transform 180ms var(--spring), background-color 180ms ease, border-color 180ms ease, color 180ms ease;
     }
+    .pill-btn:active { transform: scale(0.95); }
     .pill-btn.active { background: var(--obsidian); border-color: var(--obsidian); color: #fff; font-weight: 700; }
 
     .seg-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -246,7 +395,9 @@
       padding: 11px 8px;
       border-radius: var(--radius-md);
       cursor: pointer;
+      transition: transform 180ms var(--spring), background-color 180ms ease, border-color 180ms ease, color 180ms ease;
     }
+    .seg-btn:active { transform: scale(0.97); }
     .seg-btn.active { border-color: var(--obsidian); background: var(--obsidian); color: #fff; }
 
     .stepper-row {
@@ -261,7 +412,9 @@
       width: 36px; height: 36px; border-radius: 50%;
       border: 1px solid var(--line-strong); background: var(--white);
       font-size: 18px; font-weight: 700; color: var(--ink); cursor: pointer;
+      transition: transform 160ms var(--spring), background-color 160ms ease;
     }
+    .step-circle:active { transform: scale(0.92); background: var(--surface-soft); }
     .step-big-num { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; }
 
     .clean-input {
@@ -276,7 +429,7 @@
     }
     .clean-input:focus { outline: none; border-color: var(--ink); }
 
-    /* Buttons */
+    /* Buttons (v4 Spring Physics + Multi-State Morphing CTA) */
     .btn {
       appearance: none;
       border: 1px solid transparent;
@@ -289,16 +442,40 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 7px;
       white-space: nowrap;
+      transition: transform 180ms var(--spring), background-color 220ms ease, border-color 200ms ease, box-shadow 220ms var(--spring), color 180ms ease;
     }
-    .btn-obsidian { background: var(--obsidian); color: #fff; }
-    .btn-obsidian:hover { background: var(--obsidian-hover); }
+    .btn:active { transform: scale(0.97); }
+    .btn-obsidian { background: var(--obsidian); color: #fff; box-shadow: 0 4px 14px rgba(20, 20, 19, 0.14); }
+    .btn-obsidian:hover { background: var(--obsidian-hover); box-shadow: 0 6px 18px rgba(20, 20, 19, 0.18); }
     .btn-line { background: var(--white); color: var(--ink); border-color: var(--line-strong); }
     .btn-line:hover { background: var(--surface-soft); }
-    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-blue { background: var(--blue); color: #fff; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.22); }
+    .btn-blue:hover { background: #1d4ed8; }
     .btn-sm { padding: 7px 12px; font-size: 12.5px; border-radius: 9px; }
     .btn-block { width: 100%; }
+
+    .btn.is-morph-loading {
+      background: #1e293b !important;
+      color: #e2e8f0 !important;
+      pointer-events: none;
+      transform: scale(0.985);
+    }
+    .btn.is-morph-done {
+      background: var(--green) !important;
+      color: #fff !important;
+      box-shadow: 0 8px 22px rgba(15, 157, 104, 0.28) !important;
+    }
+    .btn-spinner {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.28);
+      border-top-color: #38bdf8;
+      animation: spinIcon 0.7s linear infinite;
+      flex-shrink: 0;
+    }
 
     .link-muted {
       appearance: none; border: none; background: none; font-family: inherit;
@@ -306,14 +483,29 @@
       text-decoration: underline; text-underline-offset: 3px; padding: 3px 0;
     }
 
-    /* Digital Pass & Mapping Verification */
+    /* Digital Pass & Staggered Mapping Verification */
     .craft-pass {
-      background: linear-gradient(145deg, #171716 0%, #262522 100%);
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(145deg, #161615 0%, #242320 55%, #17191e 100%);
       color: #fff;
       border-radius: var(--radius-xl);
       padding: 18px 20px;
       margin-bottom: 12px;
-      box-shadow: 0 12px 28px rgba(20, 20, 19, 0.14);
+      box-shadow: 0 14px 32px rgba(20, 20, 19, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .craft-pass::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+      transform: translateX(-140%) skewX(-20deg);
+      pointer-events: none;
+    }
+    .craft-pass.sheen::after {
+      animation: passSheen 1.15s var(--spring) forwards;
     }
     .pass-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; }
     .pass-brand { font-size: 11.5px; font-weight: 700; color: rgba(255,255,255,0.62); }
@@ -325,11 +517,32 @@
       background: var(--white);
       border: 1px solid var(--line);
       border-radius: var(--radius-lg);
-      padding: 13px 15px;
+      padding: 14px 15px;
       margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
     }
-    .map-pill-ok { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: var(--green-soft); color: var(--green); }
-    .map-pill-warn { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: var(--amber-soft); color: var(--amber); }
+    .map-check-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 9px;
+      gap: 8px;
+    }
+    .map-counter-pill {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+    .map-chip {
+      opacity: 0;
+      transform: translateY(6px) scale(0.94);
+      animation: chipIn 280ms var(--spring) forwards;
+    }
+    .map-pill-ok { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 7px; background: var(--green-soft); color: var(--green); border: 1px solid rgba(15, 157, 104, 0.14); }
+    .map-pill-warn { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 7px; background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(180, 83, 9, 0.14); }
 
     /* Switch & Consent */
     .toggle-row {
@@ -371,9 +584,11 @@
       justify-content: space-between;
       cursor: pointer;
       font-family: inherit;
+      transition: transform 160ms var(--spring), border-color 160ms ease, background-color 160ms ease;
     }
+    .cal-cell:active:not(.empty) { transform: scale(0.94); }
     .cal-cell.empty { background: transparent; cursor: default; }
-    .cal-cell.selected { border-color: var(--obsidian); background: var(--white); }
+    .cal-cell.selected { border-color: var(--obsidian); background: var(--white); box-shadow: 0 3px 10px rgba(20, 20, 19, 0.08); }
     .cal-day-num { font-size: 11.5px; font-weight: 700; color: var(--ink-2); line-height: 1; }
     .cal-cell.sun .cal-day-num { color: var(--red); }
     .cal-cell.sat .cal-day-num { color: var(--blue); }
@@ -386,7 +601,8 @@
 
     .stamp-bar { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
     .stamp-btns { display: flex; gap: 5px; flex-wrap: wrap; }
-    .stamp-btn { appearance: none; border: 1.5px solid var(--line); background: var(--white); color: var(--ink); font-family: inherit; font-size: 12.5px; font-weight: 700; padding: 7px 10px; border-radius: 9px; cursor: pointer; }
+    .stamp-btn { appearance: none; border: 1.5px solid var(--line); background: var(--white); color: var(--ink); font-family: inherit; font-size: 12.5px; font-weight: 700; padding: 7px 10px; border-radius: 9px; cursor: pointer; transition: transform 160ms var(--spring), background-color 160ms ease; }
+    .stamp-btn:active { transform: scale(0.94); }
     .stamp-btn.active { background: var(--obsidian); border-color: var(--obsidian); color: #fff; }
     .pay-big { font-size: 30px; font-weight: 800; letter-spacing: -1px; margin: 4px 0 8px; }
     .ledger-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
@@ -407,6 +623,8 @@
 
     /* ===== B2B Command Center ===== */
     .b2b-tpl-banner {
+      position: relative;
+      overflow: hidden;
       background: var(--white);
       border: 1.5px dashed var(--line-strong);
       border-radius: var(--radius-xl);
@@ -417,6 +635,7 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
+      transition: transform 220ms var(--spring), border-color 200ms ease, box-shadow 220ms var(--spring);
     }
     .b2b-tpl-banner.loaded { border-style: solid; border-color: var(--green); background: #fbfefd; }
 
@@ -441,12 +660,46 @@
     .crit.ok { background: var(--bg); color: var(--ink-2); }
     .crit.miss { background: var(--red-soft); color: var(--red); font-weight: 700; }
 
-    /* Modals */
-    .modal-backdrop { position: fixed; inset: 0; z-index: 80; background: rgba(20, 20, 19, 0.48); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 14px; }
+    /* Modals -> Vaul-Style Draggable Bottom Sheet on Mobile (#97-4) */
+    .modal-backdrop { position: fixed; inset: 0; z-index: 80; background: rgba(20, 20, 19, 0.48); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 14px; }
     .modal-backdrop.open { display: flex; }
-    .modal-box { background: var(--white); border-radius: var(--radius-xl); width: 100%; max-width: 600px; max-height: 88vh; overflow-y: auto; padding: 20px; box-shadow: 0 24px 60px rgba(0,0,0,0.22); }
+    .modal-box {
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      width: 100%;
+      max-width: 600px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.22);
+      animation: sheetSlideUp 260ms var(--spring);
+      transition: transform 200ms var(--spring);
+    }
+    .sheet-handle {
+      display: none;
+      width: 40px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--line-strong);
+      margin: 0 auto 14px;
+      cursor: grab;
+    }
+    @media (max-width: 720px) {
+      .modal-backdrop {
+        align-items: flex-end;
+        padding: 0;
+      }
+      .modal-box {
+        max-width: 100% !important;
+        max-height: 88vh;
+        border-radius: 22px 22px 0 0;
+        padding: 12px 18px calc(20px + env(safe-area-inset-bottom));
+      }
+      .sheet-handle { display: block; }
+    }
     .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .close-btn { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); background: var(--white); cursor: pointer; font-size: 16px; color: var(--ink-2); }
+    .close-btn { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); background: var(--white); cursor: pointer; font-size: 16px; color: var(--ink-2); transition: transform 160ms var(--spring); }
+    .close-btn:active { transform: scale(0.92); }
 
     .doc-table { width: 100%; border-collapse: collapse; table-layout: fixed; margin-bottom: 10px; font-size: 12px; }
     .doc-table th, .doc-table td { border: 1px solid #cbd5e1; padding: 7px 8px; text-align: left; word-break: keep-all; }
@@ -521,14 +774,25 @@
           <h1 class="h1">지원할 회사 양식, 30초면 내 경력으로 채워져요</h1>
           <p class="sub">회사에서 받은 양식과 내 이력서만 올리면 표와 서식 그대로 옮겨드려요. 동의 전엔 아무도 못 봐요.</p>
 
+          <!-- Live 3-Step Visual Mapping Strip -->
+          <div class="v4-flow-strip" aria-label="자동 변환 흐름">
+            <span class="flow-node active" id="flowNode1"><span class="flow-dot"></span>회사 양식</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-node" id="flowNode2"><span class="flow-dot"></span>내 경력</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-node" id="flowNode3"><span class="flow-dot"></span>서식 그대로 완성</span>
+          </div>
+
           <!-- Slot 1: Company Sample Template Upload -->
           <div class="slot-card" id="tplSlotCard">
+            <div class="scan-overlay" aria-hidden="true"><div class="scan-beam"></div></div>
             <div class="slot-head">
               <div style="display:flex;gap:10px;align-items:flex-start;">
-                <span class="slot-num">1</span>
+                <span class="slot-num" id="tplSlotNum">1</span>
                 <div>
                   <div class="slot-title" id="tplSlotTitle">맞출 회사 양식 올리기 (.docx · .xlsx)</div>
                   <div class="slot-desc" id="tplSlotDesc">협력사·원청에서 받은 빈 양식이나 샘플 파일을 넣어주세요. 기존 샘플 인적사항은 자동 제거됩니다.</div>
+                  <div class="slot-drag-hint" id="tplDragHint">파일을 여기에 끌어다 놓거나 버튼을 눌러 선택하세요</div>
                 </div>
               </div>
               <label class="btn btn-line btn-sm" style="cursor:pointer;flex-shrink:0;">
@@ -544,12 +808,14 @@
 
           <!-- Slot 2: My Resume Upload OR 3-Second Tag Mode -->
           <div class="slot-card" id="resumeSlotCard">
+            <div class="scan-overlay" aria-hidden="true"><div class="scan-beam"></div></div>
             <div class="slot-head">
               <div style="display:flex;gap:10px;align-items:flex-start;">
-                <span class="slot-num">2</span>
+                <span class="slot-num" id="resumeSlotNum">2</span>
                 <div>
                   <div class="slot-title" id="resumeSlotTitle">내 이력서 올리기 (.xls · .xlsx · .docx)</div>
                   <div class="slot-desc" id="resumeSlotDesc">기존 이력서의 경력·자격증을 자동으로 옮겨드려요.</div>
+                  <div class="slot-drag-hint" id="resumeDragHint">파일 드롭 시 항목을 자동 스캔해 매핑합니다</div>
                 </div>
               </div>
               <label class="btn btn-obsidian btn-sm" style="cursor:pointer;flex-shrink:0;">
@@ -686,11 +952,14 @@
             </div>
           </div>
 
-          <!-- Template Cell Mapping Verification (Muse #87 requirement!) -->
+          <!-- Template Cell Mapping Verification (v4 60ms Staggered Pop-in + Sliding Counter) -->
           <div class="map-check-box" id="mappingCheckBox" style="display:none;">
-            <div style="font-size:12.5px;font-weight:800;margin-bottom:8px;">올린 회사 양식 칸 매핑 확인</div>
+            <div class="map-check-head">
+              <span style="font-size:12.5px;font-weight:800;">올린 회사 양식 칸 매핑 확인</span>
+              <span class="map-counter-pill tabular" id="mappingCounterPill">0 / 10 칸 매핑</span>
+            </div>
             <div class="chip-wrap" id="mappingResultPills"></div>
-            <div style="font-size:12px;color:var(--ink-2);margin-top:7px;" id="mappingHelperNote"></div>
+            <div style="font-size:12px;color:var(--ink-2);margin-top:8px;" id="mappingHelperNote"></div>
           </div>
 
           <!-- Available Switch (Default OFF) -->
@@ -844,13 +1113,14 @@
         </div>
       </div>
 
-      <!-- B2B Company Template Upload Banner (#86 & #89) -->
+      <!-- B2B Company Template Upload Banner (#86 & #89 + v4 Border Beam Dropzone) -->
       <div class="b2b-tpl-banner" id="b2bTplBanner">
-        <div>
+        <div class="scan-overlay" aria-hidden="true"><div class="scan-beam"></div></div>
+        <div style="position:relative;z-index:2;">
           <div style="font-size:14.5px;font-weight:800;" id="b2bTplTitle">우리 회사 이력서 양식 올려두기</div>
-          <div style="font-size:12.5px;color:var(--ink-2);margin-top:2px;" id="b2bTplDesc">빈 양식(.docx)을 한 번만 등록해 두면, 모든 지원자 경력을 우리 회사 서식 그대로 받아볼 수 있어요.</div>
+          <div style="font-size:12.5px;color:var(--ink-2);margin-top:2px;" id="b2bTplDesc">빈 양식(.docx)을 한 번만 끌어다 놓거나 등록해 두면, 모든 지원자 경력을 우리 회사 서식 그대로 받아볼 수 있어요.</div>
         </div>
-        <label class="btn btn-line btn-sm" style="cursor:pointer;">
+        <label class="btn btn-line btn-sm" style="cursor:pointer;position:relative;z-index:2;">
           <span id="b2bTplBtnText">회사 양식 등록하기</span>
           <input type="file" id="b2bCompanyTplInput" accept=".docx" style="display:none;" />
         </label>
@@ -954,7 +1224,7 @@
   </main>
 
   <footer class="legal-foot">
-    주식회사 에이치큐 (대표 전동일 · 358-88-02996) · 직업정보제공사업(직업안정법 제23조) 준수 · 구직 기술자 100% 무료 · 직접 알선 및 건설현장 파견 불가
+    공수PRO · 구직 기술자 100% 무료 · 직접 알선 및 건설현장 파견 불가
   </footer>
 
   <!-- Clean 3-Tab Mobile Bottom Bar -->
@@ -975,9 +1245,10 @@
     </div>
   </nav>
 
-  <!-- Modal: Paste -->
+  <!-- Modal: Paste (Bottom Sheet on Mobile) -->
   <div class="modal-backdrop" id="pasteModal">
     <div class="modal-box" style="max-width:460px;">
+      <div class="sheet-handle" aria-hidden="true"></div>
       <div class="modal-head">
         <strong style="font-size:16px;">카톡·메모 경력 붙여넣기</strong>
         <button type="button" class="close-btn" data-close="pasteModal">×</button>
@@ -989,9 +1260,10 @@
     </div>
   </div>
 
-  <!-- Modal: A4 Preview & Print -->
+  <!-- Modal: A4 Preview & Print (Bottom Sheet on Mobile) -->
   <div class="modal-backdrop" id="a4Modal">
     <div class="modal-box">
+      <div class="sheet-handle" aria-hidden="true"></div>
       <div class="modal-head">
         <strong style="font-size:15.5px;" id="a4ModalTitle">제출용 이력서 미리보기</strong>
         <div style="display:flex;gap:8px;align-items:center;">
@@ -1016,9 +1288,10 @@
     </div>
   </div>
 
-  <!-- Modal: Contact Request Bridge -->
+  <!-- Modal: Contact Request Bridge (Bottom Sheet on Mobile) -->
   <div class="modal-backdrop" id="samModal">
     <div class="modal-box" style="max-width:460px;">
+      <div class="sheet-handle" aria-hidden="true"></div>
       <div class="modal-head">
         <strong style="font-size:16px;" id="samTitle">연락 요청 보내기</strong>
         <button type="button" class="close-btn" data-close="samModal">×</button>
@@ -1434,6 +1707,119 @@
       return (utf16.match(/[가-힣0-9A-Za-z\-\.\s\/:,]{4,}/g) || []).map(s => s.trim()).filter(s => /[가-힣]|010/.test(s)).slice(0, 60).join('\n');
     }
 
+    // ==================== v4 INTERACTION HELPERS (Haptic · Sliding Number · Drag/Scan · Bottom Sheet) ====================
+    function triggerHaptic(ms = 10) {
+      try { if (navigator.vibrate) navigator.vibrate(ms); } catch {}
+    }
+
+    document.addEventListener('click', e => {
+      if (e.target.closest('.btn, .pill-btn, .seg-btn, .stamp-btn, .step-circle, .cal-cell:not(.empty), .cred-card')) {
+        triggerHaptic(10);
+      }
+    });
+
+    const _numAnimState = new WeakMap();
+    function animateNumber(el, targetVal, formatFn, duration = 380) {
+      if (!el) return;
+      const prev = _numAnimState.get(el);
+      if (prev && prev.raf) cancelAnimationFrame(prev.raf);
+      const fromVal = prev ? prev.current : 0;
+      if (fromVal === targetVal) {
+        el.textContent = formatFn(targetVal);
+        _numAnimState.set(el, { current: targetVal, raf: null });
+        return;
+      }
+      const start = performance.now();
+      const step = now => {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const cur = fromVal + (targetVal - fromVal) * eased;
+        el.textContent = formatFn(t < 1 ? cur : targetVal);
+        if (t < 1) {
+          const raf = requestAnimationFrame(step);
+          _numAnimState.set(el, { current: cur, raf });
+        } else {
+          _numAnimState.set(el, { current: targetVal, raf: null });
+        }
+      };
+      const raf = requestAnimationFrame(step);
+      _numAnimState.set(el, { current: fromVal, raf });
+    }
+
+    function updateFlowStrip() {
+      const n1 = document.getElementById('flowNode1');
+      const n2 = document.getElementById('flowNode2');
+      const n3 = document.getElementById('flowNode3');
+      if (!n1 || !n2 || !n3) return;
+      const hasTpl = !!uploadedCompanyTemplate;
+      const hasRes = document.getElementById('resumeSlotCard').classList.contains('filled');
+      n1.className = 'flow-node ' + (hasTpl ? 'ready' : 'active');
+      n2.className = 'flow-node ' + (hasRes ? 'ready' : (hasTpl ? 'active' : ''));
+      n3.className = 'flow-node ' + ((hasTpl && hasRes) ? 'ready' : (hasRes ? 'active' : ''));
+    }
+
+    function bindDropzone(cardEl, onFile) {
+      if (!cardEl) return;
+      ['dragenter', 'dragover'].forEach(ev => cardEl.addEventListener(ev, e => {
+        e.preventDefault();
+        e.stopPropagation();
+        cardEl.classList.add('is-dragover');
+      }));
+      ['dragleave', 'drop'].forEach(ev => cardEl.addEventListener(ev, e => {
+        e.preventDefault();
+        e.stopPropagation();
+        cardEl.classList.remove('is-dragover');
+      }));
+      cardEl.addEventListener('drop', e => {
+        const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (file) onFile(file);
+      });
+    }
+
+    function runScanVisual(cardEl, statusEl, shimmerMsg, ms = 780) {
+      return new Promise(resolve => {
+        cardEl.classList.add('is-scanning');
+        if (statusEl) {
+          statusEl.innerHTML = `<span class="shimmer-text">${shimmerMsg}</span>`;
+        }
+        setTimeout(() => {
+          cardEl.classList.remove('is-scanning');
+          resolve();
+        }, ms);
+      });
+    }
+
+    // Vaul-Style Swipe-Down to Close Mobile Bottom Sheet
+    document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+      const box = backdrop.querySelector('.modal-box');
+      if (!box) return;
+      let startY = 0, deltaY = 0, dragging = false;
+      box.addEventListener('touchstart', e => {
+        if (window.innerWidth > 720 || box.scrollTop > 0) return;
+        startY = e.touches[0].clientY;
+        deltaY = 0;
+        dragging = true;
+        box.style.transition = 'none';
+      }, { passive: true });
+      box.addEventListener('touchmove', e => {
+        if (!dragging) return;
+        deltaY = Math.max(0, e.touches[0].clientY - startY);
+        if (deltaY > 4) box.style.transform = `translateY(${deltaY}px)`;
+      }, { passive: true });
+      box.addEventListener('touchend', () => {
+        if (!dragging) return;
+        dragging = false;
+        box.style.transition = '';
+        if (deltaY > 90) {
+          backdrop.classList.remove('open');
+          box.style.transform = '';
+          triggerHaptic(12);
+        } else {
+          box.style.transform = '';
+        }
+      });
+    });
+
     // ==================== STEP 1~3 LOGIC ====================
     function goStep(n) {
       [1, 2, 3].forEach(i => {
@@ -1444,32 +1830,50 @@
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
-    // Company Template Upload (Slot 1)
-    document.getElementById('companyTemplateInput').addEventListener('change', async e => {
-      const file = e.target.files && e.target.files[0];
+    // Company Template Upload (Slot 1 — Click OR Drag & Drop + Border Beam Laser Scan)
+    async function handleCompanyTemplateFile(file) {
       if (!file) return;
       const ext = (file.name.split('.').pop() || '').toLowerCase();
+      const card = document.getElementById('tplSlotCard');
+      const descEl = document.getElementById('tplSlotDesc');
       try {
-        const buf = await file.arrayBuffer();
+        const [buf] = await Promise.all([
+          file.arrayBuffer(),
+          runScanVisual(card, descEl, '회사 양식 표 구조 스캔 · 기존 샘플 인적사항 삭제 중…', 820)
+        ]);
         const entries = ext === 'docx' ? await readZipAllBinary(buf) : null;
         uploadedCompanyTemplate = { name: file.name, ext, entries };
-        document.getElementById('tplSlotCard').classList.add('filled');
+        card.classList.add('filled');
+        document.getElementById('tplSlotNum').textContent = '✓';
         document.getElementById('tplSlotTitle').textContent = `회사 양식 등록됨: ${file.name}`;
-        document.getElementById('tplSlotDesc').textContent = ext === 'docx'
+        descEl.textContent = ext === 'docx'
           ? '이 파일의 표·서식·헤더를 유지하고 기존 샘플 인적사항은 제거해 내 경력만 매핑합니다.'
           : '업로드된 양식 기준으로 항목을 정리해 제출용 .docx로 출력합니다.';
+        document.getElementById('tplDragHint').textContent = '✓ 스캔 완료 · 다른 양식으로 바꾸려면 다시 드롭하세요';
         document.getElementById('tplAppliedMeta').textContent = `적용 중: ${file.name}`;
-        showToast(`회사 양식(${file.name})을 불러왔어요.`);
+        updateFlowStrip();
+        triggerHaptic(14);
+        showToast(`회사 양식(${file.name}) 스캔을 마쳤어요.`);
       } catch (err) {
+        card.classList.remove('is-scanning');
+        descEl.textContent = '협력사·원청에서 받은 빈 양식이나 샘플 파일을 넣어주세요. 기존 샘플 인적사항은 자동 제거됩니다.';
         showToast('지원하지 않는 양식 파일이에요. .docx 파일을 올려주세요.');
       }
+    }
+
+    document.getElementById('companyTemplateInput').addEventListener('change', e => {
+      handleCompanyTemplateFile(e.target.files && e.target.files[0]);
     });
+    bindDropzone(document.getElementById('tplSlotCard'), handleCompanyTemplateFile);
 
     document.getElementById('btnUseDefaultTpl').addEventListener('click', () => {
       uploadedCompanyTemplate = null;
       document.getElementById('tplSlotCard').classList.remove('filled');
+      document.getElementById('tplSlotNum').textContent = '1';
       document.getElementById('tplSlotTitle').textContent = '맞출 회사 양식 올리기 (.docx · .xlsx)';
+      document.getElementById('tplDragHint').textContent = '파일을 여기에 끌어다 놓거나 버튼을 눌러 선택하세요';
       document.getElementById('tplAppliedMeta').textContent = '현재 적용: 기본 제출 양식';
+      updateFlowStrip();
       showToast('기본 제출 양식으로 진행합니다.');
     });
 
@@ -1519,22 +1923,40 @@
       profile.history = txt;
     }
 
-    document.getElementById('resumeFileInput').addEventListener('change', async e => {
-      const file = e.target.files && e.target.files[0];
+    async function handleResumeFile(file) {
       if (!file) return;
+      const card = document.getElementById('resumeSlotCard');
+      const descEl = document.getElementById('resumeSlotDesc');
       try {
-        const txt = await extractTextFromFile(file);
-        if (!txt || !txt.trim()) return showToast('파일에서 읽을 수 있는 경력을 찾지 못했어요.');
+        const [txt] = await Promise.all([
+          extractTextFromFile(file),
+          runScanVisual(card, descEl, '이력서 경력·자격증 항목 자동 스캔 중…', 820)
+        ]);
+        if (!txt || !txt.trim()) {
+          descEl.textContent = '기존 이력서의 경력·자격증을 자동으로 옮겨드려요.';
+          return showToast('파일에서 읽을 수 있는 경력을 찾지 못했어요.');
+        }
         applyParsedText(txt);
-        document.getElementById('resumeSlotCard').classList.add('filled');
+        card.classList.add('filled');
+        document.getElementById('resumeSlotNum').textContent = '✓';
         document.getElementById('resumeSlotTitle').textContent = `내 이력서 불러옴: ${file.name}`;
-        document.getElementById('resumeSlotDesc').textContent = '경력과 기본 정보를 정리했어요. 다음 단계에서 확인해 주세요.';
+        descEl.textContent = '경력과 기본 정보를 정리했어요. 다음 단계에서 확인해 주세요.';
+        document.getElementById('resumeDragHint').textContent = '✓ 경력 추출 완료 · 다음 단계로 이동합니다';
+        updateFlowStrip();
+        triggerHaptic(14);
         showToast('다 채워뒀어요. 틀린 곳만 가볍게 확인해 주세요.');
         goStep(2);
       } catch (err) {
+        card.classList.remove('is-scanning');
+        descEl.textContent = '기존 이력서의 경력·자격증을 자동으로 옮겨드려요.';
         showToast('지원하지 않는 파일이에요. 엑셀(.xlsx/.xls)이나 워드(.docx)를 올려주세요.');
       }
+    }
+
+    document.getElementById('resumeFileInput').addEventListener('change', e => {
+      handleResumeFile(e.target.files && e.target.files[0]);
     });
+    bindDropzone(document.getElementById('resumeSlotCard'), handleResumeFile);
 
     document.getElementById('btnOpenPasteModal').addEventListener('click', () => document.getElementById('pasteModal').classList.add('open'));
     document.getElementById('btnApplyPaste').addEventListener('click', () => {
@@ -1543,16 +1965,34 @@
       document.getElementById('pasteModal').classList.remove('open');
       applyParsedText(txt);
       document.getElementById('resumeSlotCard').classList.add('filled');
+      document.getElementById('resumeSlotNum').textContent = '✓';
       document.getElementById('resumeSlotTitle').textContent = '카톡 경력 불러오기 완료';
+      updateFlowStrip();
       goStep(2);
     });
 
     document.getElementById('btnStep1Next').addEventListener('click', () => goStep(2));
     document.getElementById('btnBackTo1').addEventListener('click', () => goStep(1));
+
+    // Multi-State Morphing CTA (#97-2, @nitishkmrk)
     document.getElementById('btnStep2Next').addEventListener('click', () => {
+      const btn = document.getElementById('btnStep2Next');
+      if (btn.classList.contains('is-morph-loading')) return;
       profile.name = document.getElementById('fName').value.trim();
       profile.phone = document.getElementById('fPhone').value.trim();
-      goStep(3);
+      btn.classList.add('is-morph-loading');
+      btn.innerHTML = `<span class="btn-spinner"></span><span>회사 양식 칸 매핑 중…</span>`;
+      setTimeout(() => {
+        btn.classList.remove('is-morph-loading');
+        btn.classList.add('is-morph-done');
+        btn.textContent = '✓ 변환 완료';
+        triggerHaptic(16);
+        setTimeout(() => {
+          btn.classList.remove('is-morph-done');
+          btn.textContent = '회사 양식으로 완성하기';
+          goStep(3);
+        }, 320);
+      }, 420);
     });
     document.getElementById('btnBackTo2').addEventListener('click', () => goStep(2));
 
@@ -1609,15 +2049,34 @@
       chip.className = 'pass-live' + (profile.available ? '' : ' off');
       chip.textContent = profile.available ? '지금 투입 가능' : '이력서 보관';
 
-      // Show mapping verification when a real company .docx template was uploaded!
+      // Craft Pass liquid sheen trigger
+      const passEl = document.querySelector('.craft-pass');
+      if (passEl) {
+        passEl.classList.remove('sheen');
+        void passEl.offsetWidth;
+        passEl.classList.add('sheen');
+      }
+
+      // Show mapping verification with 60ms Staggered Pop-in Chips + Sliding Counter (#97-2 & #97-3)
       const mapBox = document.getElementById('mappingCheckBox');
       if (uploadedCompanyTemplate && uploadedCompanyTemplate.entries) {
         try {
           const res = mapProfileIntoCompanyDocx(uploadedCompanyTemplate.entries, profile, getVerifiedCerts());
           mapBox.style.display = 'block';
-          const okHtml = res.matched.map(k => `<span class="map-pill-ok">✓ ${k} 매핑됨</span>`).join('');
-          const warnHtml = res.unmatched.slice(0, 4).map(k => `<span class="map-pill-warn">직접확인: ${k}</span>`).join('');
+          const totalFields = res.matched.length + res.unmatched.length;
+          const okHtml = res.matched.map((k, idx) =>
+            `<span class="map-chip map-pill-ok" style="animation-delay:${idx * 60}ms;">✓ ${k} 매핑됨</span>`
+          ).join('');
+          const warnHtml = res.unmatched.slice(0, 4).map((k, idx) =>
+            `<span class="map-chip map-pill-warn" style="animation-delay:${(res.matched.length + idx) * 60}ms;">직접확인: ${k}</span>`
+          ).join('');
           document.getElementById('mappingResultPills').innerHTML = okHtml + warnHtml;
+          animateNumber(
+            document.getElementById('mappingCounterPill'),
+            res.matched.length,
+            v => `${Math.round(v)} / ${totalFields} 칸 자동 매핑`,
+            520
+          );
           document.getElementById('mappingHelperNote').textContent = res.matched.length
             ? `회사 양식 표에서 ${res.matched.length}개 항목을 자동 매핑하고 기존 샘플 내용을 비웠습니다.`
             : '표 라벨이 특이해 자동 매핑된 칸이 적습니다. 다운로드 후 워드에서 빈 칸을 확인해 주세요.';
@@ -1653,6 +2112,8 @@
 
     document.getElementById('btnDownloadDocx').addEventListener('click', () => {
       if (!document.getElementById('consentRequired').checked) return showToast('[필수] 동의에 체크해 주세요.');
+      const btn = document.getElementById('btnDownloadDocx');
+      if (btn.classList.contains('is-morph-loading')) return;
       syncStep3();
       const certs = getVerifiedCerts();
       let blob;
@@ -1662,8 +2123,21 @@
         blob = buildDefaultCompanyDocx(profile, certs);
       }
       const suffix = uploadedCompanyTemplate ? uploadedCompanyTemplate.name.replace(/\.[^.]+$/, '') : '제출용';
-      triggerDownloadBlob(blob, `${profile.name || '지원자'}_${suffix}.docx`);
-      showToast('완성본 .docx 파일을 내려받았어요.');
+      btn.classList.add('is-morph-loading');
+      btn.innerHTML = `<span class="btn-spinner"></span><span>.docx 파일 생성 중…</span>`;
+      setTimeout(() => {
+        triggerDownloadBlob(blob, `${profile.name || '지원자'}_${suffix}.docx`);
+        btn.classList.remove('is-morph-loading');
+        btn.classList.add('is-morph-done');
+        btn.textContent = '✓ 다운로드 완료 · 다시 받기';
+        triggerHaptic(18);
+        showToast('완성본 .docx 파일을 내려받았어요.');
+        clearTimeout(window.__dlReset);
+        window.__dlReset = setTimeout(() => {
+          btn.classList.remove('is-morph-done');
+          btn.textContent = '완성본 .docx 받기';
+        }, 2600);
+      }, 260);
     });
 
     document.getElementById('btnRegisterPool').addEventListener('click', async () => {
@@ -1774,9 +2248,9 @@
         rows = [[`세전 환산 급여 (${totalG.toFixed(1)}공수)`, won(gross), false], ['4대보험 · 근로소득세 추정', '-' + won(deduct), true]];
       }
       const net = gross - deduct, pct = gross > 0 ? ((deduct / gross) * 100).toFixed(1) : '0.0';
-      document.getElementById('calNetPay').textContent = won(net);
-      document.getElementById('calTotalG').textContent = `${totalG.toFixed(1)}공수`;
-      document.getElementById('calWorkDays').textContent = `${workDays}일`;
+      animateNumber(document.getElementById('calNetPay'), net, v => won(v), 420);
+      animateNumber(document.getElementById('calTotalG'), totalG, v => `${v.toFixed(1)}공수`, 380);
+      animateNumber(document.getElementById('calWorkDays'), workDays, v => `${Math.round(v)}일`, 340);
       document.getElementById('calDeductPct').textContent = `${pct}%`;
       document.getElementById('calLedger').innerHTML = rows.map(([k, v, neg]) =>
         `<div class="ledger-row"><span>${k}</span><strong class="tabular" style="color:${neg?'var(--red)':'var(--ink)'};">${v}</strong></div>`
@@ -1798,7 +2272,7 @@
     function renderWallet() {
       const done = wallet.filter(w => w.verified).length;
       const pct = Math.round((done / wallet.length) * 100);
-      document.getElementById('walletPct').textContent = `${pct}% (${done}/${wallet.length})`;
+      animateNumber(document.getElementById('walletPct'), pct, v => `${Math.round(v)}% (${done}/${wallet.length})`, 360);
       document.getElementById('walletFill').style.width = `${pct}%`;
       document.getElementById('walletMsg').textContent = done >= 3
         ? '평택·용인 협력사 투입 서류가 준비됐어요.'
@@ -1826,22 +2300,34 @@
     });
 
     // ==================== VIEW 4: B2B PORTAL (STRICT PRIVACY MASKING + COMPANY TEMPLATE EXPORT) ====================
-    document.getElementById('b2bCompanyTplInput').addEventListener('change', async e => {
-      const file = e.target.files && e.target.files[0];
+    async function handleB2bCompanyTplFile(file) {
       if (!file) return;
+      const banner = document.getElementById('b2bTplBanner');
+      const descEl = document.getElementById('b2bTplDesc');
       try {
-        const entries = await readZipAllBinary(await file.arrayBuffer());
+        const [buf] = await Promise.all([
+          file.arrayBuffer(),
+          runScanVisual(banner, descEl, '우리 회사 .docx 양식 스캔 및 매핑 준비 중…', 760)
+        ]);
+        const entries = await readZipAllBinary(buf);
         b2bCompanyTemplate = { name: file.name, entries };
-        document.getElementById('b2bTplBanner').classList.add('loaded');
+        banner.classList.add('loaded');
         document.getElementById('b2bTplTitle').textContent = `적용 중: ${file.name}`;
-        document.getElementById('b2bTplDesc').textContent = '아래 지원자 카드에서 [우리 양식으로 받기]를 누르면 자사 서식 그대로 .docx가 생성됩니다.';
+        descEl.textContent = '아래 지원자 카드에서 [우리 양식 .docx]를 누르면 자사 서식 그대로 생성됩니다.';
         document.getElementById('b2bTplBtnText').textContent = '양식 변경';
         renderB2B();
+        triggerHaptic(14);
         showToast(`우리 회사 양식(${file.name})을 등록했어요.`);
       } catch {
+        banner.classList.remove('is-scanning');
+        descEl.textContent = '빈 양식(.docx)을 한 번만 끌어다 놓거나 등록해 두면, 모든 지원자 경력을 우리 회사 서식 그대로 받아볼 수 있어요.';
         showToast('.docx 형식의 회사 양식을 올려주세요.');
       }
+    }
+    document.getElementById('b2bCompanyTplInput').addEventListener('change', e => {
+      handleB2bCompanyTplFile(e.target.files && e.target.files[0]);
     });
+    bindDropzone(document.getElementById('b2bTplBanner'), handleB2bCompanyTplFile);
 
     function downloadCandidateInCompanyForm(id) {
       const t = talentPool.find(x => x.id === id);
